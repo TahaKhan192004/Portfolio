@@ -290,6 +290,32 @@
     color: var(--muted); transition: all 0.2s;
   }
   .skill-tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.05); }
+  .skill-subgroup { margin-bottom: 18px; }
+  .skill-subgroup:last-child { margin-bottom: 0; }
+  .skill-subgroup-title {
+    font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px; opacity: 0.85;
+  }
+
+  /* ── FILTER TABS ── */
+  .filter-tabs { display: flex; gap: 12px; margin-bottom: 48px; flex-wrap: wrap; }
+  .filter-tab {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    padding: 11px 22px; cursor: none; transition: all 0.3s;
+  }
+  .filter-tab:hover { border-color: var(--accent); color: var(--text); }
+  .filter-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.06); }
+
+  /* ── WORKFLOW BADGE (n8n / GHL) ── */
+  .workflow-badge {
+    font-size: 0.58rem; letter-spacing: 0.1em; padding: 3px 9px;
+    background: rgba(123,97,255,0.1); border: 1px solid rgba(123,97,255,0.35); color: var(--accent2);
+  }
+
+  /* ── AUTOMATIONS ── */
+  #automations { padding: 120px 48px; background: linear-gradient(to bottom, transparent, rgba(123,97,255,0.03), transparent); }
 
   /* ── EXPERIENCE ── */
   #experience { padding: 120px 48px; }
@@ -342,6 +368,7 @@
     padding: 32px; position: relative; overflow: hidden;
     transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
     display: flex; flex-direction: column;
+    text-decoration: none; color: inherit; cursor: none;
   }
   .project-card::before {
     content: ''; position: absolute; inset: 0;
@@ -508,6 +535,7 @@
     #hero { padding: 120px 24px 60px; }
     #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
     #skills { padding: 80px 24px; }
+    #automations { padding: 80px 24px; }
     #experience { padding: 80px 24px; }
     #projects { padding: 80px 24px; }
     .project-card.featured,
@@ -573,6 +601,7 @@
   <div class="nav-links">
     <a href="#about">About</a>
     <a href="#skills">Skills</a>
+    <a href="#automations">Automations</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
@@ -595,7 +624,7 @@
   </h1>
 
   <p class="hero-sub">
-    AI Engineer &amp; Full Stack Developer building intelligent systems that ship, scale, and sell.
+    AI Engineer, Full-Stack Developer &amp; Automation Architect building intelligent systems that ship, scale, and sell.
   </p>
 
   <div class="hero-actions">
@@ -606,7 +635,7 @@
 
   <div class="hero-stats">
     <div class="stat-item">
-      <span class="stat-num">3.62<span>/4</span></span>
+      <span class="stat-num">3.67<span>/4</span></span>
       <span class="stat-label">CGPA at PUCIT</span>
     </div>
     <div class="stat-item">
@@ -614,12 +643,12 @@
       <span class="stat-label">Students Mentored</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">10<span>+</span></span>
+      <span class="stat-num">25<span>+</span></span>
       <span class="stat-label">Projects Built</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">3<span>yrs</span></span>
-      <span class="stat-label">Freelance Experience</span>
+      <span class="stat-num">9<span>+</span></span>
+      <span class="stat-label">n8n Workflows Shipped</span>
     </div>
   </div>
 
@@ -633,33 +662,39 @@
 <div class="marquee-wrap">
   <div class="marquee-track">
     <span class="marquee-item">LangChain</span>
+    <span class="marquee-item">LangGraph</span>
+    <span class="marquee-item">Claude &amp; MCP</span>
+    <span class="marquee-item">n8n</span>
+    <span class="marquee-item">GoHighLevel</span>
+    <span class="marquee-item">Apify</span>
+    <span class="marquee-item">Groq</span>
     <span class="marquee-item">FastAPI</span>
-    <span class="marquee-item">YOLOv11</span>
-    <span class="marquee-item">React.js</span>
     <span class="marquee-item">Next.js</span>
-    <span class="marquee-item">LLM Pipelines</span>
+    <span class="marquee-item">React.js</span>
+    <span class="marquee-item">Supabase</span>
     <span class="marquee-item">RAG Systems</span>
+    <span class="marquee-item">YOLOv11</span>
     <span class="marquee-item">TensorFlow</span>
     <span class="marquee-item">PyTorch</span>
-    <span class="marquee-item">OpenCV</span>
-    <span class="marquee-item">ASP.NET</span>
-    <span class="marquee-item">n8n Automations</span>
-    <span class="marquee-item">Vector DBs</span>
+    <span class="marquee-item">Vercel</span>
     <span class="marquee-item">Docker</span>
     <!-- duplicate for infinite scroll -->
     <span class="marquee-item">LangChain</span>
+    <span class="marquee-item">LangGraph</span>
+    <span class="marquee-item">Claude &amp; MCP</span>
+    <span class="marquee-item">n8n</span>
+    <span class="marquee-item">GoHighLevel</span>
+    <span class="marquee-item">Apify</span>
+    <span class="marquee-item">Groq</span>
     <span class="marquee-item">FastAPI</span>
-    <span class="marquee-item">YOLOv11</span>
-    <span class="marquee-item">React.js</span>
     <span class="marquee-item">Next.js</span>
-    <span class="marquee-item">LLM Pipelines</span>
+    <span class="marquee-item">React.js</span>
+    <span class="marquee-item">Supabase</span>
     <span class="marquee-item">RAG Systems</span>
+    <span class="marquee-item">YOLOv11</span>
     <span class="marquee-item">TensorFlow</span>
     <span class="marquee-item">PyTorch</span>
-    <span class="marquee-item">OpenCV</span>
-    <span class="marquee-item">ASP.NET</span>
-    <span class="marquee-item">n8n Automations</span>
-    <span class="marquee-item">Vector DBs</span>
+    <span class="marquee-item">Vercel</span>
     <span class="marquee-item">Docker</span>
   </div>
 </div>
@@ -670,10 +705,13 @@
     <div class="section-label">About Me</div>
     <h2 class="section-title">I turn complex<br><em>ideas</em> into<br>real products.</h2>
     <p class="about-text">
-      Final-year Software Engineering student at PUCIT with a 3.62 GPA. I specialize in full-stack development and AI engineering — building everything from LLM-powered agents to production-ready web platforms.
+      Final-year Software Engineering student at PUCIT with a 3.67 GPA. I specialize in full-stack development and AI engineering — building everything from LLM-powered agents to production-ready web platforms.
     </p>
     <p class="about-text">
-      Currently at Dyosai as an AI Engineer, where I design scalable agentic systems using LangChain and LangGraph. I've also served as Teaching Assistant for 150+ students in Web Engineering and DSA.
+      At Dyosai I worked as an AI Engineer designing scalable agentic systems using LangChain and LangGraph. I've also served as Teaching Assistant for 150+ students in Web Engineering and DSA.
+    </p>
+    <p class="about-text">
+      Alongside that, I build automation systems for marketing agencies and founders — n8n pipelines wired into GoHighLevel, Apify-powered lead sourcing, and LLM-scored outreach engines that run in production for real clients, not demos.
     </p>
     <p class="about-text">
       My FYP — <strong style="color:var(--text)">IntelliFone</strong> — is an AI-powered used phone marketplace with YOLOv11 damage detection, ML price prediction, and an LLM recommendation engine.
@@ -690,8 +728,8 @@
     <div class="info-card">
       <span class="info-icon">🏢</span>
       <div class="info-content">
-        <div class="info-label">Current Role</div>
-        <div class="info-value">AI Engineer @ Dyosai</div>
+        <div class="info-label">Current Focus</div>
+        <div class="info-value">AI Engineer @ Dyosai · Automation for Agencies</div>
       </div>
     </div>
     <div class="info-card">
@@ -705,7 +743,7 @@
       <span class="info-icon">⚡</span>
       <div class="info-content">
         <div class="info-label">Specialization</div>
-        <div class="info-value">AI Engineering · Full Stack · Automation</div>
+        <div class="info-value">Full Stack · AI &amp; Automation · CRM &amp; Marketing Systems</div>
       </div>
     </div>
     <div class="info-card">
@@ -723,69 +761,207 @@
   <div class="skills-inner">
     <div class="skills-header reveal">
       <div class="section-label" style="justify-content:center">Skills</div>
-      <h2 class="section-title" style="text-align:center">Full-spectrum<br><em>technical</em> depth</h2>
+      <h2 class="section-title" style="text-align:center">Three pillars.<br>One <em>builder.</em></h2>
     </div>
-    <div class="skills-grid">
+    <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
+
+      <!-- PILLAR 1: FULL STACK DEVELOPMENT -->
       <div class="skill-category reveal">
-        <div class="skill-cat-icon">🤖</div>
-        <div class="skill-cat-title">AI / ML / Automation</div>
-        <div class="skill-tags">
-          <span class="skill-tag">LangChain</span>
-          <span class="skill-tag">LangGraph</span>
-          <span class="skill-tag">RAG</span>
-          <span class="skill-tag">YOLOv5/v8/v11</span>
-          <span class="skill-tag">TensorFlow</span>
-          <span class="skill-tag">PyTorch</span>
-          <span class="skill-tag">OpenCV</span>
-          <span class="skill-tag">n8n</span>
-          <span class="skill-tag">Make.com</span>
-          <span class="skill-tag">Selenium</span>
+        <div class="skill-cat-icon">🧱</div>
+        <div class="skill-cat-title">Full Stack Development</div>
+
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">React Native</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">Vite</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">Backend & APIs</div>
+          <div class="skill-tags">
+            <span class="skill-tag">FastAPI</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">ASP.NET MVC / Blazor</span>
+            <span class="skill-tag">RESTful APIs</span>
+            <span class="skill-tag">GraphQL</span>
+            <span class="skill-tag">SignalR</span>
+            <span class="skill-tag">EF Core</span>
+          </div>
+        </div>
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">Databases & Deploy</div>
+          <div class="skill-tags">
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">PgVector</span>
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">SQL Server</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">Vercel</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">GitHub Actions</span>
+          </div>
         </div>
       </div>
+
+      <!-- PILLAR 2: AI & AUTOMATIONS -->
       <div class="skill-category reveal reveal-delay-1">
-        <div class="skill-cat-icon">⚙️</div>
-        <div class="skill-cat-title">Backend & APIs</div>
-        <div class="skill-tags">
-          <span class="skill-tag">FastAPI</span>
-          <span class="skill-tag">ASP.NET MVC</span>
-          <span class="skill-tag">ASP.NET Blazor</span>
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">RESTful APIs</span>
-          <span class="skill-tag">GraphQL</span>
-          <span class="skill-tag">SignalR</span>
-          <span class="skill-tag">EF Core</span>
-          <span class="skill-tag">C#</span>
-          <span class="skill-tag">C++</span>
+        <div class="skill-cat-icon">🤖</div>
+        <div class="skill-cat-title">AI &amp; Automations</div>
+
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">AI / ML / LLM</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Claude (Code, Skills, MCP)</span>
+            <span class="skill-tag">LangChain</span>
+            <span class="skill-tag">LangGraph</span>
+            <span class="skill-tag">RAG</span>
+            <span class="skill-tag">Groq (Llama 3.3 70B)</span>
+            <span class="skill-tag">YOLOv5/v8/v11</span>
+            <span class="skill-tag">TensorFlow</span>
+            <span class="skill-tag">PyTorch</span>
+            <span class="skill-tag">OpenCV</span>
+          </div>
+        </div>
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">Automation Platforms</div>
+          <div class="skill-tags">
+            <span class="skill-tag">n8n</span>
+            <span class="skill-tag">Make.com</span>
+            <span class="skill-tag">Zapier</span>
+            <span class="skill-tag">Apify</span>
+            <span class="skill-tag">Selenium</span>
+            <span class="skill-tag">GitHub Actions Cron</span>
+          </div>
+        </div>
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">AI Content & Media</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Remotion</span>
+            <span class="skill-tag">Claude Design</span>
+            <span class="skill-tag">Higgsfield</span>
+            <span class="skill-tag">Google Flow / Veo</span>
+            <span class="skill-tag">WeasyPrint</span>
+          </div>
         </div>
       </div>
+
+      <!-- PILLAR 3: CRMS & MARKETING -->
       <div class="skill-category reveal reveal-delay-2">
-        <div class="skill-cat-icon">🎨</div>
-        <div class="skill-cat-title">Frontend</div>
-        <div class="skill-tags">
-          <span class="skill-tag">React.js</span>
-          <span class="skill-tag">Next.js</span>
-          <span class="skill-tag">React Native</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">Tailwind CSS</span>
-          <span class="skill-tag">Streamlit</span>
-          <span class="skill-tag">HTML5/CSS3</span>
+        <div class="skill-cat-icon">📈</div>
+        <div class="skill-cat-title">CRMs &amp; Marketing</div>
+
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">CRM & GTM Systems</div>
+          <div class="skill-tags">
+            <span class="skill-tag">GoHighLevel</span>
+            <span class="skill-tag">GHL MCP Connector</span>
+            <span class="skill-tag">Zernio</span>
+            <span class="skill-tag">Slack</span>
+          </div>
+        </div>
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">Analytics & Tracking</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Google Analytics (GA4)</span>
+            <span class="skill-tag">Meta Pixel + CAPI</span>
+            <span class="skill-tag">ProveSource</span>
+          </div>
+        </div>
+        <div class="skill-subgroup">
+          <div class="skill-subgroup-title">Content & Ops</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Notion</span>
+            <span class="skill-tag">Google Sheets</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Namecheap</span>
+            <span class="skill-tag">Wise</span>
+          </div>
         </div>
       </div>
-      <div class="skill-category reveal reveal-delay-3">
-        <div class="skill-cat-icon">🗄️</div>
-        <div class="skill-cat-title">Data & Tools</div>
-        <div class="skill-tags">
-          <span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">MongoDB</span>
-          <span class="skill-tag">SQL Server</span>
-          <span class="skill-tag">Supabase</span>
-          <span class="skill-tag">Vector DBs</span>
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">JIRA</span>
-          <span class="skill-tag">Jenkins</span>
-        </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATIONS / N8N WORKFLOWS -->
+<section id="automations">
+  <div class="exp-inner">
+    <div class="reveal">
+      <div class="section-label">Automations</div>
+      <h2 class="section-title">Workflows I've<br><em>engineered.</em></h2>
+      <p class="about-text" style="max-width:650px;margin-top:20px;">
+        Beyond writing code, I design production automation systems — n8n pipelines wired into Apify, GoHighLevel, Groq, and Google Sheets that run unattended for real agencies and clients.
+      </p>
+    </div>
+
+    <div class="projects-grid" style="margin-top:56px;">
+      <div class="project-card half reveal">
+        <div class="project-num"><span>Lead Gen</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">Instagram Lead Sourcing</div>
+        <div class="project-desc">Scrapes Instagram via Apify (hashtag + commenter mining), scores each profile against ICP using Groq's Llama 3.3 70B, and drops qualified leads into Google Sheets.</div>
+        <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">Groq</span><span class="stack-tag">Google Sheets</span></div>
+      </div>
+
+      <div class="project-card half reveal reveal-delay-1">
+        <div class="project-num"><span>Lead Gen</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">LinkedIn Lead Engine</div>
+        <div class="project-desc">In-house agency pipeline using two Apify actors (profile search + post scraping), ICP scoring, and drafted outreach — running under AI Savvy Founders.</div>
+        <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">LLM Scoring</span><span class="stack-tag">Google Sheets</span></div>
+      </div>
+
+      <div class="project-card half reveal reveal-delay-2">
+        <div class="project-num"><span>Client Build</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">LinkedIn Lead Pipeline — Nova Global</div>
+        <div class="project-desc">Client build for a chapter-based membership community across nine U.S. cities. n8n + Apify + LLM scoring delivering qualified leads weekly.</div>
+        <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">LLM Scoring</span><span class="stack-tag">Google Sheets</span></div>
+      </div>
+
+      <div class="project-card half reveal">
+        <div class="project-num"><span>Content Intel</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">Competitor Content Intelligence</div>
+        <div class="project-desc">Tracks 20 competitor Instagram accounts via Apify using Loop Over Items batching. Delivers a Monday morning brief — hours of manual research cut to ~30 minutes.</div>
+        <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">Loop Over Items</span></div>
+      </div>
+
+      <div class="project-card half reveal reveal-delay-1">
+        <div class="project-num"><span>Content Intel</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">Content Research Aggregator</div>
+        <div class="project-desc">Two-layer system pulling Substack, Medium, Hacker News, Reddit, DEV.to, ArXiv, and Product Hunt into Supabase + Google Sheets, with JS-based dedup and sampling.</div>
+        <div class="project-stack"><span class="stack-tag">Supabase</span><span class="stack-tag">JavaScript</span><span class="stack-tag">RSS</span></div>
+      </div>
+
+      <div class="project-card half reveal reveal-delay-2">
+        <div class="project-num"><span>Content Intel</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">Daily Reel Intelligence Tracker</div>
+        <div class="project-desc">Daily workflow tracking 20 named AI/Claude-focused source accounts — pulls each account's latest reel transcript and engagement metrics via Apify into a "Favorite Creators" sheet.</div>
+        <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">Google Sheets</span></div>
+      </div>
+
+      <div class="project-card half reveal">
+        <div class="project-num"><span>Infra</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">GHL + n8n + Slack Automation Stack</div>
+        <div class="project-desc">Contact-tag webhook workflow connecting GoHighLevel events to n8n and Slack — HTTP Request nodes fill the gaps where GHL's native automations and MCP don't reach.</div>
+        <div class="project-stack"><span class="stack-tag">GoHighLevel</span><span class="stack-tag">Slack</span><span class="stack-tag">Webhooks</span></div>
+      </div>
+
+      <div class="project-card half reveal reveal-delay-1">
+        <div class="project-num"><span>Content</span><span class="workflow-badge">n8n</span></div>
+        <div class="project-title">Trend Repurposing Engine</div>
+        <div class="project-desc">Discovers trending niche posts across a broader niche scan (not tied to a fixed account list) and repurposes them into Threads and LinkedIn draft rows.</div>
+        <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">Zernio</span><span class="stack-tag">Google Sheets</span></div>
+      </div>
+
+      <div class="project-card half reveal reveal-delay-2">
+        <div class="project-num"><span>Conversion</span><span class="workflow-badge" style="background:rgba(245,200,66,0.1);border-color:rgba(245,200,66,0.35);color:var(--gold);">GHL</span></div>
+        <div class="project-title">Keyword-to-DM Toolkit</div>
+        <div class="project-desc">Separate cloned GHL workflows per keyword (MASTERCLASS, CONTENT, CAROUSEL, VOICE, TOOLKIT, SKILLS, DESIGN) mapping Instagram comments to automated DM responses. Comment-gating drives conversion.</div>
+        <div class="project-stack"><span class="stack-tag">GoHighLevel</span><span class="stack-tag">DM Automation</span></div>
       </div>
     </div>
   </div>
@@ -857,12 +1033,19 @@
         <div class="section-label">Projects</div>
         <h2 class="section-title">Things I've<br><em>actually built.</em></h2>
       </div>
-      <a href="https://github.com/tahakhan182004" target="_blank" class="btn-secondary" style="cursor:none">View All on GitHub →</a>
+      <a href="https://github.com/TahaKhan192004" target="_blank" class="btn-secondary" style="cursor:none">View All on GitHub →</a>
+    </div>
+
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="fullstack">Full Stack Development</button>
+      <button class="filter-tab" data-filter="ai">AI &amp; Automations</button>
+      <button class="filter-tab" data-filter="crm">CRMs &amp; Marketing</button>
     </div>
 
     <div class="projects-grid">
       <!-- Featured: IntelliFone -->
-      <div class="project-card featured reveal">
+      <a href="https://github.com/TahaKhan192004/fyp-web" target="_blank" class="project-card featured reveal" data-cat="fullstack ai">
         <div class="project-arrow">↗</div>
         <div class="project-num">
           <span>01 — Final Year Project</span>
@@ -875,70 +1058,15 @@
           <span class="stack-tag">Next.js</span>
           <span class="stack-tag">FastAPI</span>
           <span class="stack-tag">YOLOv11</span>
-          <span class="stack-tag">Random Forest</span>
           <span class="stack-tag">LLM</span>
         </div>
-      </div>
-
-      <!-- LinkedIn Automation -->
-      <div class="project-card regular reveal reveal-delay-1">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>02</span></div>
-        <div class="project-title">LinkedIn Content Automation</div>
-        <div class="project-desc">AI-powered system using Make.com and LinkedIn API to automate competitor analysis, idea generation, carousel creation, and publishing.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Make.com</span>
-          <span class="stack-tag">LinkedIn API</span>
-          <span class="stack-tag">LLM</span>
-        </div>
-      </div>
-
-      <!-- RAG -->
-      <div class="project-card half reveal">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>03</span></div>
-        <div class="project-title">Web Research Assistant (RAG)</div>
-        <div class="project-desc">Chat with any live website using RAG, LangChain, vector embeddings, and semantic search for real-time queries.</div>
-        <div class="project-stack">
-          <span class="stack-tag">RAG</span>
-          <span class="stack-tag">LangChain</span>
-          <span class="stack-tag">Gemini</span>
-          <span class="stack-tag">Vector DB</span>
-        </div>
-      </div>
-
-      <!-- Podcast -->
-      <div class="project-card half reveal reveal-delay-1">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>04</span></div>
-        <div class="project-title">AI Podcast Generator</div>
-        <div class="project-desc">Automated system converting any topic into a natural multi-speaker podcast via Gemini script generation and ElevenLabs voice synthesis.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Gemini</span>
-          <span class="stack-tag">ElevenLabs</span>
-          <span class="stack-tag">FastAPI</span>
-        </div>
-      </div>
-
-      <!-- Instagram -->
-      <div class="project-card regular reveal">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>05</span></div>
-        <div class="project-title">AI Instagram Post Generator</div>
-        <div class="project-desc">Streamlit app that generates SEO captions, auto-downloads images via Selenium, and publishes through the Instagram API.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Streamlit</span>
-          <span class="stack-tag">Gemini</span>
-          <span class="stack-tag">Selenium</span>
-          <span class="stack-tag">instagrapi</span>
-        </div>
-      </div>
+      </a>
 
       <!-- FixItNow / Prints -->
-      <div class="project-card featured reveal reveal-delay-1">
+      <a href="https://github.com/TahaKhan192004/FixItNow" target="_blank" class="project-card featured reveal reveal-delay-1" data-cat="fullstack">
         <div class="project-arrow">↗</div>
-        <div class="project-num"><span>06</span></div>
-        <div class="project-title">FixItNow & Prints Studio</div>
+        <div class="project-num"><span>02</span></div>
+        <div class="project-title">FixItNow &amp; Prints Studio</div>
         <div class="project-desc">FixItNow is a full-featured services platform with real-time updates via SignalR. Prints Studio is a custom printing web app built on Clean Architecture with RESTful APIs and OData querying.</div>
         <div class="project-stack">
           <span class="stack-tag">ASP.NET MVC</span>
@@ -947,34 +1075,149 @@
           <span class="stack-tag">EF Core</span>
           <span class="stack-tag">OData</span>
         </div>
-      </div>
+      </a>
 
-      <!-- YOLO -->
-      <div class="project-card half reveal">
+      <!-- RAG Chatbot -->
+      <a href="https://github.com/TahaKhan192004/RAG-Based-ChatBot" target="_blank" class="project-card regular reveal" data-cat="ai fullstack">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>03</span></div>
+        <div class="project-title">RAG-Based ChatBot</div>
+        <div class="project-desc">Full-stack retrieval-augmented chatbot with a TypeScript frontend and a vector-backed retrieval pipeline for grounded, contextual Q&amp;A.</div>
+        <div class="project-stack">
+          <span class="stack-tag">RAG</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Vector DB</span>
+        </div>
+      </a>
+
+      <!-- Resume Analyzer -->
+      <a href="https://github.com/TahaKhan192004/resume-analyzer-frontend" target="_blank" class="project-card regular reveal reveal-delay-1" data-cat="ai fullstack">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>04</span></div>
+        <div class="project-title">AI Resume Analyzer</div>
+        <div class="project-desc">Resume screening platform with a Next.js frontend and Python backend — LLM-based candidate scoring against job descriptions.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Next.js</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">LLM Scoring</span>
+        </div>
+      </a>
+
+      <!-- Instagram Dashboard -->
+      <a href="https://github.com/TahaKhan192004/instagram-dashboard" target="_blank" class="project-card half reveal" data-cat="fullstack crm">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>05</span></div>
+        <div class="project-title">Instagram Insights Dashboard</div>
+        <div class="project-desc">Next.js App Router dashboard visualizing Instagram analytics pulled via Apify actors, deployed on Vercel with a daily cron refresh.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Next.js</span>
+          <span class="stack-tag">Apify</span>
+          <span class="stack-tag">Vercel</span>
+        </div>
+      </a>
+
+      <!-- Property Tracker Pro -->
+      <a href="https://github.com/TahaKhan192004/property-tracker-pro" target="_blank" class="project-card half reveal reveal-delay-1" data-cat="fullstack crm">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>06</span></div>
+        <div class="project-title">Project Tracker Pro</div>
+        <div class="project-desc">Bilingual (English/Arabic) construction project tracker built for the Gulf real-estate market.</div>
+        <div class="project-stack">
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">i18n</span>
+          <span class="stack-tag">SaaS</span>
+        </div>
+      </a>
+
+      <!-- Cohort Tracker -->
+      <a href="https://github.com/TahaKhan192004/Cohort-Tracker" target="_blank" class="project-card half reveal reveal-delay-2" data-cat="fullstack crm">
         <div class="project-arrow">↗</div>
         <div class="project-num"><span>07</span></div>
-        <div class="project-title">Vehicle Plate Detection</div>
-        <div class="project-desc">Automated detection system using YOLOv5, OpenCV, and Tesseract OCR with Pandas logging.</div>
+        <div class="project-title">Cohort Tracker</div>
+        <div class="project-desc">TypeScript dashboard tracking member progress, engagement, and milestones for the AI Savvy Founders cohort program.</div>
         <div class="project-stack">
-          <span class="stack-tag">YOLOv5</span>
-          <span class="stack-tag">OpenCV</span>
-          <span class="stack-tag">Tesseract</span>
-          <span class="stack-tag">Pandas</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Dashboard</span>
         </div>
-      </div>
+      </a>
 
-      <!-- Ask YouTube -->
-      <div class="project-card half reveal reveal-delay-2">
+      <!-- Reddit Pulse -->
+      <a href="https://github.com/TahaKhan192004/Reddit-Pulse" target="_blank" class="project-card half reveal" data-cat="ai crm">
         <div class="project-arrow">↗</div>
         <div class="project-num"><span>08</span></div>
-        <div class="project-title">Ask YouTube Video</div>
-        <div class="project-desc">Chatbot that transcribes YouTube videos, creates embeddings, and lets you query any content semantically.</div>
+        <div class="project-title">Reddit Pulse</div>
+        <div class="project-desc">Reddit trend &amp; sentiment scraper dashboard — GitHub Actions cron scheduling, Next.js frontend, multi-subreddit tracking.</div>
         <div class="project-stack">
-          <span class="stack-tag">Gemini</span>
-          <span class="stack-tag">Chroma DB</span>
+          <span class="stack-tag">Next.js</span>
+          <span class="stack-tag">GitHub Actions</span>
+          <span class="stack-tag">Scraping</span>
+        </div>
+      </a>
+
+      <!-- Web Research Assistant -->
+      <a href="https://github.com/TahaKhan192004/Web-Research-Assistant" target="_blank" class="project-card half reveal reveal-delay-1" data-cat="ai">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>09</span></div>
+        <div class="project-title">Web Research Assistant (RAG)</div>
+        <div class="project-desc">Chat with any live website using RAG, LangChain, vector embeddings, and semantic search for real-time queries.</div>
+        <div class="project-stack">
+          <span class="stack-tag">RAG</span>
+          <span class="stack-tag">LangChain</span>
+          <span class="stack-tag">Vector DB</span>
+        </div>
+      </a>
+
+      <!-- AI Podcast Generator -->
+      <a href="https://github.com/TahaKhan192004/AI-Podcast_Generator" target="_blank" class="project-card half reveal reveal-delay-2" data-cat="ai">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>10</span></div>
+        <div class="project-title">AI Podcast Generator</div>
+        <div class="project-desc">Automated system converting any topic into a natural multi-speaker podcast via LLM script generation and ElevenLabs voice synthesis.</div>
+        <div class="project-stack">
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">ElevenLabs</span>
+          <span class="stack-tag">LLM</span>
+        </div>
+      </a>
+
+      <!-- Ask YouTube -->
+      <a href="https://github.com/TahaKhan192004/Ask-YT" target="_blank" class="project-card half reveal" data-cat="ai">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>11</span></div>
+        <div class="project-title">Ask YouTube Video</div>
+        <div class="project-desc">RAG chatbot that transcribes YouTube videos, creates embeddings, and lets you query any content semantically.</div>
+        <div class="project-stack">
+          <span class="stack-tag">RAG</span>
+          <span class="stack-tag">Vector DB</span>
           <span class="stack-tag">Streamlit</span>
         </div>
-      </div>
+      </a>
+
+      <!-- Mortgage AI Automation -->
+      <a href="https://github.com/TahaKhan192004/mortage-ai-automation" target="_blank" class="project-card half reveal reveal-delay-1" data-cat="ai crm">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>12</span></div>
+        <div class="project-title">Mortgage AI Automation</div>
+        <div class="project-desc">Automated AI-driven mortgage lead qualification and document pipeline built for a US mortgage brokerage.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">LLM</span>
+          <span class="stack-tag">Automation</span>
+        </div>
+      </a>
+
+      <!-- React Components -->
+      <a href="https://github.com/TahaKhan192004/react-components" target="_blank" class="project-card half reveal reveal-delay-2" data-cat="fullstack">
+        <div class="project-arrow">↗</div>
+        <div class="project-num"><span>13</span></div>
+        <div class="project-title">React Components Library</div>
+        <div class="project-desc">Reusable @ycc/ui component library — React + TypeScript + Vite, published for the YourCargoContact platform.</div>
+        <div class="project-stack">
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">TypeScript</span>
+          <span class="stack-tag">Vite</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1008,9 +1251,9 @@
             <span class="contact-link-icon">💼</span>
             linkedin.com/in/muhammad-taha-khan
           </a>
-          <a href="https://github.com/tahakhan182004" target="_blank" class="contact-link">
+          <a href="https://github.com/TahaKhan192004" target="_blank" class="contact-link">
             <span class="contact-link-icon">⌥</span>
-            github.com/tahakhan182004
+            github.com/TahaKhan192004
           </a>
           <a href="https://wa.me/923278033118" target="_blank" class="contact-link">
             <span class="contact-link-icon">💬</span>
@@ -1044,7 +1287,7 @@
   <div class="footer-copy">© 2025 Muhammad Taha Khan · Built with precision.</div>
   <div class="footer-links">
     <a href="https://linkedin.com/in/muhammad-taha-khan" target="_blank">LinkedIn</a>
-    <a href="https://github.com/tahakhan182004" target="_blank">GitHub</a>
+    <a href="https://github.com/TahaKhan192004" target="_blank">GitHub</a>
     <a href="mailto:tahakhan182004@gmail.com">Email</a>
   </div>
 </footer>
@@ -1068,7 +1311,7 @@
   }
   animateRing();
 
-  document.querySelectorAll('a, button, .info-card, .project-card, .skill-category').forEach(el => {
+  document.querySelectorAll('a, button, .info-card, .project-card, .skill-category, .filter-tab').forEach(el => {
     el.addEventListener('mouseenter', () => {
       cursor.style.width = '20px'; cursor.style.height = '20px';
       ring.style.width = '54px'; ring.style.height = '54px';
@@ -1078,6 +1321,19 @@
       cursor.style.width = '12px'; cursor.style.height = '12px';
       ring.style.width = '36px'; ring.style.height = '36px';
       ring.style.opacity = '0.5';
+    });
+  });
+
+  // ── PROJECT FILTER TABS ──
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+      document.querySelectorAll('#projects .project-card').forEach(card => {
+        const cats = (card.dataset.cat || '').split(' ');
+        card.style.display = (f === 'all' || cats.includes(f)) ? '' : 'none';
+      });
     });
   });
 
