@@ -4,7 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <link rel="icon" type="image/png" href="https://fav.farm/💻">
-<title>Muhammad Taha Khan — AI Lead & Tech Lead</title>
+<title>Taha Khan | Software Engineer, AI Engineer &amp; Computer Vision</title>
+<meta name="description" content="Portfolio of Taha Khan, a Software Engineer and AI Engineer building full-stack applications, backend systems, LLM-powered software, machine learning pipelines, and computer vision applications.">
+<meta property="og:title" content="Taha Khan | Software Engineer, AI Engineer &amp; Computer Vision">
+<meta property="og:description" content="Full-stack applications, backend systems, LLM-powered software, machine learning pipelines and computer vision applications.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +23,7 @@
     --gold: #f5c842;
     --text: #e8eaf0;
     --muted: #6b7280;
-    --glow: 0 0 40px rgba(0,229,255,0.15);
+    --glow: none;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,60 +35,15 @@
     color: var(--text);
     font-family: 'DM Mono', monospace;
     overflow-x: hidden;
-    cursor: none;
   }
 
-  /* ── CUSTOM CURSOR ── */
-  #cursor {
-    width: 12px; height: 12px;
-    background: var(--accent);
-    border-radius: 50%;
-    position: fixed; pointer-events: none; z-index: 9999;
-    transform: translate(-50%,-50%);
-    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
-    mix-blend-mode: difference;
-  }
-  #cursor-ring {
-    width: 36px; height: 36px;
-    border: 1.5px solid var(--accent);
-    border-radius: 50%;
-    position: fixed; pointer-events: none; z-index: 9998;
-    transform: translate(-50%,-50%);
-    transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
-    opacity: 0.5;
-  }
-  body:hover #cursor { opacity: 1; }
-
-  /* ── NOISE OVERLAY ── */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 1; opacity: 0.4;
-  }
-
-  /* ── ANIMATED BG GRADIENT ── */
-  .bg-orb {
-    position: fixed; border-radius: 50%; filter: blur(120px);
-    pointer-events: none; z-index: 0; opacity: 0.12;
-    animation: orbFloat 14s ease-in-out infinite alternate;
-  }
-  .bg-orb.o1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -200px; animation-delay: 0s; }
-  .bg-orb.o2 { width: 500px; height: 500px; background: var(--accent2); bottom: -100px; right: -100px; animation-delay: -5s; }
-  .bg-orb.o3 { width: 350px; height: 350px; background: var(--gold); top: 40%; left: 40%; animation-delay: -8s; }
-
-  @keyframes orbFloat {
-    from { transform: translate(0,0) scale(1); }
-    to   { transform: translate(40px,30px) scale(1.08); }
-  }
 
   /* ── NAV ── */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 20px 48px;
-    background: rgba(8,10,15,0.7);
-    backdrop-filter: blur(20px) saturate(180%);
+    background: var(--bg);
     border-bottom: 1px solid var(--border);
     transition: padding 0.3s;
   }
@@ -111,17 +70,17 @@
     background: var(--accent); color: #000;
     font-family: 'DM Mono', monospace;
     font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
-    border: none; padding: 10px 22px; cursor: none;
+    border: none; padding: 10px 22px; cursor: pointer;
     text-decoration: none; transition: box-shadow 0.3s, transform 0.2s;
   }
-  .nav-cta:hover { box-shadow: 0 0 30px rgba(0,229,255,0.5); transform: translateY(-1px); }
+  .nav-cta:hover { opacity: 0.85; }
 
   /* ── SECTIONS ── */
   section { position: relative; z-index: 2; }
 
   /* ── HERO ── */
   #hero {
-    min-height: 100vh;
+    min-height: auto;
     display: flex; flex-direction: column; justify-content: center;
     padding: 140px 48px 80px;
     max-width: 1300px; margin: 0 auto;
@@ -163,9 +122,9 @@
     font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
     padding: 16px 32px; text-decoration: none;
     transition: box-shadow 0.3s, transform 0.2s;
-    cursor: none;
+    cursor: pointer;
   }
-  .btn-primary:hover { box-shadow: 0 0 40px rgba(0,229,255,0.5); transform: translateY(-2px); }
+  .btn-primary:hover { opacity: 0.88; }
   .btn-secondary {
     display: inline-flex; align-items: center; gap: 10px;
     border: 1px solid var(--border); color: var(--text);
@@ -173,9 +132,9 @@
     font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
     padding: 16px 32px; text-decoration: none;
     transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
-    cursor: none;
+    cursor: pointer;
   }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 20px rgba(0,229,255,0.1); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
   .hero-stats {
     display: flex; gap: 48px; margin-top: 80px;
@@ -200,24 +159,6 @@
     animation: scrollLine 1.5s ease-in-out infinite;
   }
   @keyframes scrollLine { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(0.6)} }
-
-  /* ── MARQUEE ── */
-  .marquee-wrap {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    overflow: hidden; padding: 16px 0;
-    background: rgba(0,229,255,0.02);
-  }
-  .marquee-track {
-    display: flex; gap: 48px;
-    animation: marquee 25s linear infinite; white-space: nowrap;
-  }
-  .marquee-item {
-    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--muted); display: flex; align-items: center; gap: 20px; flex-shrink: 0;
-  }
-  .marquee-item::after { content: '◆'; color: var(--accent); font-size: 0.5rem; }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
   /* ── ABOUT ── */
   #about {
@@ -260,7 +201,6 @@
   /* ── SKILLS ── */
   #skills, #expertise {
     padding: 120px 48px;
-    background: linear-gradient(to bottom, transparent, rgba(0,229,255,0.02), transparent);
   }
   .skills-inner { max-width: 1300px; margin: 0 auto; }
   .skills-header { text-align: center; margin-bottom: 72px; }
@@ -274,9 +214,7 @@
     padding: 28px; transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
   }
   .skill-category:hover {
-    border-color: var(--accent);
-    box-shadow: var(--glow);
-    transform: translateY(-4px);
+    border-color: rgba(0,229,255,0.5);
   }
   .skill-cat-icon { font-size: 1.6rem; margin-bottom: 14px; }
   .skill-cat-title {
@@ -303,7 +241,7 @@
     font-family: 'DM Mono', monospace;
     font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
     background: transparent; border: 1px solid var(--border); color: var(--muted);
-    padding: 11px 22px; cursor: none; transition: all 0.3s;
+    padding: 11px 22px; cursor: pointer; transition: all 0.3s;
   }
   .filter-tab:hover { border-color: var(--accent); color: var(--text); }
   .filter-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.06); }
@@ -315,7 +253,7 @@
   }
 
   /* ── AUTOMATIONS ── */
-  #automations { padding: 120px 48px; background: linear-gradient(to bottom, transparent, rgba(123,97,255,0.03), transparent); }
+  #automations { padding: 120px 48px; }
 
   /* ── EXPERIENCE ── */
   #experience { padding: 120px 48px; }
@@ -368,15 +306,9 @@
     padding: 32px; position: relative; overflow: hidden;
     transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
     display: flex; flex-direction: column;
-    text-decoration: none; color: inherit; cursor: none;
+    text-decoration: none; color: inherit; cursor: pointer;
   }
-  .project-card::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(135deg, rgba(0,229,255,0.04), transparent);
-    opacity: 0; transition: opacity 0.4s;
-  }
-  .project-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: var(--glow); }
-  .project-card:hover::before { opacity: 1; }
+  .project-card:hover { border-color: rgba(0,229,255,0.55); transform: translateY(-2px); }
   .project-card.featured { grid-column: span 7; }
   .project-card.regular { grid-column: span 5; }
   .project-card.half { grid-column: span 6; }
@@ -446,7 +378,7 @@
     font-family: 'DM Mono', monospace; font-size: 0.82rem;
     padding: 14px 16px; resize: vertical;
     transition: border-color 0.3s, box-shadow 0.3s;
-    outline: none; cursor: none;
+    outline: none; cursor: pointer;
   }
   .form-group input:focus,
   .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(0,229,255,0.08); }
@@ -456,7 +388,7 @@
     border: 1px solid var(--accent); color: var(--accent);
     font-family: 'DM Mono', monospace; font-size: 0.75rem;
     letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 16px; cursor: none;
+    padding: 16px; cursor: pointer;
     transition: all 0.3s; position: relative; overflow: hidden;
   }
   .btn-submit::before {
@@ -493,14 +425,14 @@
   }
 
   .reveal {
-    opacity: 0; transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-1 { transition-delay: 0.05s; }
+  .reveal-delay-2 { transition-delay: 0.1s; }
+  .reveal-delay-3 { transition-delay: 0.15s; }
+  .reveal-delay-4 { transition-delay: 0.2s; }
 
   /* ── AVAILABILITY BADGE ── */
   .avail-badge {
@@ -549,191 +481,224 @@
 
   /* hamburger menu for mobile */
   .nav-burger {
-    display: none; flex-direction: column; gap: 5px; cursor: none; padding: 4px;
+    background: none; border: 0;
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
   }
   .nav-burger span { width: 22px; height: 1.5px; background: var(--text); transition: all 0.3s; }
-  @media (max-width: 900px) { .nav-burger { display: flex; } }
+  @media (max-width: 900px) {
+    .nav-burger { display: flex; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg); padding: 24px 32px; gap: 20px; z-index: 99; border-bottom: 1px solid var(--border); }
+  }
 
-  /* ── GLITCH TEXT ── */
-  .glitch {
-    position: relative;
+
+  /* ── OVERHAUL ADDITIONS ── */
+  #projects, #computer-vision, #more-projects, #education { position: relative; z-index: 2; }
+  #computer-vision, #more-projects, #education, #skills { padding: 120px 48px; }
+  #computer-vision { }
+  .hero-role {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: clamp(1.1rem, 2.4vw, 1.6rem); letter-spacing: 0.02em;
+    color: var(--text); margin-top: 28px;
+    opacity: 0; animation: fadeUp 0.9s 0.45s forwards;
   }
-  .glitch::before, .glitch::after {
-    content: attr(data-text);
-    position: absolute; top: 0; left: 0;
-    width: 100%; height: 100%;
-    font-family: inherit; font-weight: inherit; font-size: inherit;
+  .hero-role .sep { color: var(--accent); margin: 0 10px; }
+  .hero-proof { font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); margin-top: 22px;
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards; }
+  .cat-labels { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .cat-label { font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2);
+    padding: 2px 8px; border: 1px solid rgba(123,97,255,0.35); background: rgba(123,97,255,0.08); }
+  .repo-note { font-size: 0.62rem; letter-spacing: 0.08em; color: var(--muted); margin-top: 14px; }
+  .repo-link { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-top: 14px; }
+  .cv-intro { max-width: 720px; }
+  .cv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; margin-top: 56px; }
+  .pipeline { list-style: none; margin: 18px 0 20px; counter-reset: step; }
+  .pipeline li { counter-increment: step; position: relative; padding: 0 0 14px 34px; font-size: 0.78rem; line-height: 1.6; color: var(--muted); }
+  .pipeline li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; height: 22px;
+    border: 1px solid var(--accent); color: var(--accent); font-size: 0.65rem; display: flex; align-items: center; justify-content: center; }
+  .pipeline li strong { color: var(--text); font-weight: 400; }
+  .cv-tools { margin-top: 40px; }
+  .tl-list { list-style: none; max-width: 760px; margin-top: 4px; }
+  .tl-list li { position: relative; padding-left: 18px; font-size: 0.8rem; line-height: 1.75; color: var(--muted); margin-bottom: 6px; }
+  .tl-list li::before { content: '▹'; position: absolute; left: 0; color: var(--accent); }
+  .edu-card { background: var(--card); border: 1px solid var(--border); padding: 28px; max-width: 760px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, .nav-burger:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 900px) {
+    #computer-vision, #more-projects, #education, #skills { padding: 80px 24px; }
+    .cv-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: clamp(1.8rem, 8.6vw, 4rem); }
+    .hero-tag { flex-wrap: wrap; letter-spacing: 0.1em; line-height: 1.6; }
+    .hero-tag::before { display: none; }
+    .hero-proof { line-height: 1.8; }
+    .stat-num { font-size: 1.7rem; }
+    .project-card, .skill-category { padding: 22px; }
+    .skills-grid, .cv-grid { grid-template-columns: 1fr !important; }
+    .pipeline li { font-size: 0.74rem; }
   }
-  .glitch::before {
-    color: var(--accent3); clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
-    transform: translateX(-2px);
-    animation: glitch1 4s infinite linear;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal, .hero-tag, .hero-name, .hero-sub, .hero-actions, .hero-stats, .hero-role, .hero-proof, .hero-scroll { opacity: 1 !important; transform: none !important; }
+    .marquee-track { animation: none !important; }
   }
-  .glitch::after {
-    color: var(--accent2); clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
-    transform: translateX(2px);
-    animation: glitch2 4s infinite linear;
+
+  /* ── DESIGN PASS: editorial layout ── */
+  #hero { padding-bottom: 96px; }
+  .hero-name { margin-bottom: 8px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr); gap: 64px; align-items: end; margin-top: 8px; }
+  .hero-role { margin-top: 24px; }
+  .hero-stats { margin-top: 48px; gap: 40px; }
+  .hero-figure { border: 1px solid var(--border); background: var(--card); padding: 10px; align-self: start; margin-top: 24px; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+  .hero-figure img { display: block; width: 100%; height: auto; }
+  .hero-figure figcaption, .fig figcaption { font-size: 0.62rem; letter-spacing: 0.04em; line-height: 1.6; color: var(--muted); padding: 10px 4px 2px; }
+  .hero-figure figcaption span { color: var(--accent); letter-spacing: 0.12em; margin-right: 6px; }
+  .nav-burger { background: none; border: 0; }
+
+  .projects-grid.editorial { grid-template-columns: repeat(12, 1fr); grid-auto-flow: dense; gap: 20px; }
+  .editorial .s4 { grid-column: span 4; } .editorial .s5 { grid-column: span 5; }
+  .editorial .s7 { grid-column: span 7; } .editorial .s12 { grid-column: span 12; }
+  .editorial .project-card { padding: 0; }
+  .editorial.compact .project-card { grid-column: span 4; }
+  .card-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+  .card-media { border-bottom: 1px solid var(--border); background: #0a0d13; position: relative; }
+  .card-media img { display: block; width: 100%; height: auto; }
+  .media-cap { position: absolute; left: 12px; bottom: 10px; font-size: 0.58rem; letter-spacing: 0.08em; color: var(--text); background: rgba(8,10,15,0.85); padding: 3px 8px; border: 1px solid var(--border); }
+  .diagram-wrap { padding: 20px 24px; }
+  .diagram { width: 100%; height: auto; display: block; }
+  .diagram .nd rect { fill: var(--surface); stroke: rgba(255,255,255,0.2); stroke-width: 1; }
+  .diagram .nd.hl rect { stroke: var(--accent); }
+  .diagram text { fill: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; }
+  .diagram text.sm { fill: var(--muted); font-size: 11px; }
+  .diagram .ln { stroke: rgba(255,255,255,0.4); stroke-width: 1.2; fill: none; }
+  .diagram .ah { fill: rgba(255,255,255,0.55); }
+  .pidx { font-size: 0.62rem; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 14px; }
+  .editorial .flagship .project-title { font-size: 1.45rem; }
+  .editorial .flagship .project-desc { font-size: 0.84rem; }
+  .editorial .s12 .project-desc { max-width: 72ch; }
+  .editorial.compact .card-body { padding: 22px; }
+  .editorial.compact .project-title { font-size: 1rem; }
+  .filter-tab[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+  /* computer vision showcase */
+  .cv-case { border: 1px solid var(--border); background: var(--card); margin-top: 40px; }
+  .cv-head { display: flex; align-items: baseline; gap: 16px; padding: 22px 28px; border-bottom: 1px solid var(--border); }
+  .cv-head .pidx { margin: 0; color: var(--accent); }
+  .cv-head h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; }
+  .cv-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; }
+  .cv-figs { padding: 24px 28px; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto; gap: 16px; border-right: 1px solid var(--border); align-content: start; }
+  .cv-figs.one { grid-template-columns: 1fr; }
+  .fig { margin: 0; }
+  .fig.tall { grid-row: span 2; }
+  .fig img { width: 100%; display: block; border: 1px solid var(--border); height: auto; }
+  .fig.tall img { height: 100%; max-height: 420px; object-fit: cover; }
+  .fig.wide { grid-column: 1 / -1; }
+  .cv-text { padding: 24px 28px; }
+  .cv-text .pipeline { margin-top: 0; }
+  .cv-tools { margin-top: 32px; }
+
+  @media (max-width: 1100px) {
+    .editorial .s4, .editorial .s5, .editorial .s7, .editorial.compact .project-card { grid-column: span 6; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-figure { max-width: 420px; }
+    .cv-split { grid-template-columns: 1fr; }
+    .cv-figs { border-right: 0; border-bottom: 1px solid var(--border); }
   }
-  @keyframes glitch1 {
-    0%,90%,100% { transform: translateX(-2px); opacity: 0; }
-    92%,96% { transform: translateX(-4px); opacity: 0.8; }
+  @media (max-width: 700px) {
+    .editorial .s4, .editorial .s5, .editorial .s7, .editorial .s12, .editorial.compact .project-card { grid-column: span 12; }
+    .card-body { padding: 22px; }
+    .cv-figs { grid-template-columns: 1fr; padding: 18px; }
+    .fig.tall { grid-row: auto; }
+    .cv-text { padding: 18px; }
+    .cv-head { padding: 18px; flex-wrap: wrap; }
+    .hero-figure img { height: auto; }
+    .diagram-wrap { padding: 14px; overflow-x: auto; }
+    .diagram { min-width: 560px; }
   }
-  @keyframes glitch2 {
-    0%,90%,100% { transform: translateX(2px); opacity: 0; }
-    93%,97% { transform: translateX(4px); opacity: 0.8; }
-  }
+  @media (prefers-reduced-motion: reduce) { .hero-figure { opacity: 1 !important; } }
 </style>
 </head>
 <body>
 
-<!-- Custom Cursor -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
 
-<!-- BG Orbs -->
-<div class="bg-orb o1"></div>
-<div class="bg-orb o2"></div>
-<div class="bg-orb o3"></div>
 
 <!-- NAV -->
 <nav id="navbar">
   <div class="nav-logo">MTK<span>.</span></div>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-links">
     <a href="#about">About</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#skills">Skills</a>
-    <a href="#automations">Automations</a>
-    <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
+    <a href="#computer-vision">Computer Vision</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </div>
-  <a href="#contact" class="nav-cta">Let's Talk →</a>
-  <div class="nav-burger" id="burger">
+  <a href="https://github.com/TahaKhan192004" target="_blank" rel="noopener" class="nav-cta">GitHub ↗</a>
+  <button class="nav-burger" id="burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <div class="grid-deco"></div>
-
-  <div class="hero-tag">AI Lead &amp; Tech Lead — Lahore, PK · Remote</div>
+  <div class="hero-tag">Software Engineering · Artificial Intelligence · Computer Vision</div>
 
   <h1 class="hero-name">
-    <span class="glitch" data-text="Muhammad">Muhammad</span><br>
+    Muhammad<br>
     <span class="line2">Taha</span> <span class="accent-word">Khan</span>
   </h1>
 
-  <p class="hero-sub">
-    AI Lead &amp; Tech Lead building production AI systems, automation and custom software for retail, real estate and sales teams.
-  </p>
-
-  <div class="hero-actions">
-    <a href="#projects" class="btn-primary">View Projects →</a>
-    <a href="#contact" class="btn-secondary">Let's Talk</a>
-    <a href="Taha_Khan_Resume.pdf" class="btn-secondary" download>Download CV ↓</a>
-  </div>
-
-  <div class="hero-stats">
-    <div class="stat-item">
-      <span class="stat-num">1.5<span>+</span></span>
-      <span class="stat-label">Years Building Production Software</span>
+  <div class="hero-grid">
+    <div class="hero-main">
+      <p class="hero-role">Software Engineer<span class="sep">|</span>AI Engineer<span class="sep">|</span>Computer Vision</p>
+      <p class="hero-sub">
+        I build full-stack applications, backend systems, and AI-powered software — from APIs and intelligent agents to computer vision pipelines and deployed machine learning applications.
+      </p>
+      <p class="hero-proof">Python · FastAPI · TypeScript · React · Next.js · LLMs · Computer Vision</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">View Projects →</a>
+        <a href="https://github.com/TahaKhan192004" target="_blank" rel="noopener" class="btn-secondary">GitHub ↗</a>
+        <a href="Taha_Khan_Resume.pdf" class="btn-secondary" download>Download Resume ↓</a>
+        <a href="#contact" class="btn-secondary">Contact</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num">1.5<span>+</span></span><span class="stat-label">Years Professional Experience</span></div>
+        <div class="stat-item"><span class="stat-num">2</span><span class="stat-label">Technical Lead Roles</span></div>
+        <div class="stat-item"><span class="stat-num">40<span>+</span></span><span class="stat-label">Projects Built</span></div>
+      </div>
     </div>
-    <div class="stat-item">
-      <span class="stat-num">2</span>
-      <span class="stat-label">Concurrent Lead Roles</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">40<span>+</span></span>
-      <span class="stat-label">Projects Shipped</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num">9<span>+</span></span>
-      <span class="stat-label">Automations Running in Production</span>
-    </div>
-  </div>
-
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>Scroll</span>
+    <figure class="hero-figure">
+      <img src="assets/intellifone-seg-3.jpg" width="300" height="168" alt="Phone screen with a detected defect: bounding box and green segmentation line labelled line 0.79">
+      <figcaption><span>Fig. 01</span> Model output from IntelliFone: YOLO segmentation locating a screen defect.</figcaption>
+    </figure>
   </div>
 </section>
-
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span class="marquee-item">LangChain</span>
-    <span class="marquee-item">LangGraph</span>
-    <span class="marquee-item">Claude &amp; MCP</span>
-    <span class="marquee-item">n8n</span>
-    <span class="marquee-item">GoHighLevel</span>
-    <span class="marquee-item">Apify</span>
-    <span class="marquee-item">Groq</span>
-    <span class="marquee-item">FastAPI</span>
-    <span class="marquee-item">Next.js</span>
-    <span class="marquee-item">React.js</span>
-    <span class="marquee-item">Supabase</span>
-    <span class="marquee-item">RAG Systems</span>
-    <span class="marquee-item">YOLOv11</span>
-    <span class="marquee-item">TensorFlow</span>
-    <span class="marquee-item">PyTorch</span>
-    <span class="marquee-item">Vercel</span>
-    <span class="marquee-item">Docker</span>
-    <span class="marquee-item">ONNX Runtime</span>
-    <span class="marquee-item">Expo / React Native</span>
-    <span class="marquee-item">NATS</span>
-    <span class="marquee-item">Redis &amp; Celery</span>
-    <span class="marquee-item">Twilio</span>
-    <span class="marquee-item">AWS EC2</span>
-    <!-- duplicate for infinite scroll -->
-    <span class="marquee-item">LangChain</span>
-    <span class="marquee-item">LangGraph</span>
-    <span class="marquee-item">Claude &amp; MCP</span>
-    <span class="marquee-item">n8n</span>
-    <span class="marquee-item">GoHighLevel</span>
-    <span class="marquee-item">Apify</span>
-    <span class="marquee-item">Groq</span>
-    <span class="marquee-item">FastAPI</span>
-    <span class="marquee-item">Next.js</span>
-    <span class="marquee-item">React.js</span>
-    <span class="marquee-item">Supabase</span>
-    <span class="marquee-item">RAG Systems</span>
-    <span class="marquee-item">YOLOv11</span>
-    <span class="marquee-item">TensorFlow</span>
-    <span class="marquee-item">PyTorch</span>
-    <span class="marquee-item">Vercel</span>
-    <span class="marquee-item">Docker</span>
-    <span class="marquee-item">ONNX Runtime</span>
-    <span class="marquee-item">Expo / React Native</span>
-    <span class="marquee-item">NATS</span>
-    <span class="marquee-item">Redis &amp; Celery</span>
-    <span class="marquee-item">Twilio</span>
-    <span class="marquee-item">AWS EC2</span>
-  </div>
-</div>
 
 <!-- ABOUT -->
 <section id="about">
   <div class="about-left reveal">
-    <div class="section-label">About Me</div>
-    <h2 class="section-title">I turn complex<br><em>ideas</em> into<br>real products.</h2>
+    <div class="section-label">About</div>
+    <h2 class="section-title">Engineering reliable<br><em>intelligent</em> software.</h2>
     <p class="about-text">
-      I'm a software engineer with 1.5+ years of professional experience designing, building and leading delivery of AI systems and full-stack platforms — from LLM agents and computer-vision pipelines to multi-tenant web apps and mobile products.
+      I'm a Software Engineer and AI Engineer focused on building reliable applications and intelligent software systems.
     </p>
     <p class="about-text">
-      Today I'm <strong style="color:var(--text)">AI Lead at Smart Logics</strong> and <strong style="color:var(--text)">Tech Lead at a UAE-based startup</strong> (remote). Before that I was an AI Engineer at Dyosai building agentic systems with LangChain and LangGraph, and a Teaching Assistant for 150+ students in Web Engineering and DSA.
+      My work spans backend and full-stack development, machine learning, computer vision, and LLM-powered applications. I've built software involving REST APIs, database-driven applications, AI agents, RAG workflows, object detection, image analysis, and automated video processing.
     </p>
     <p class="about-text">
-      My flagship production work: <strong style="color:var(--text)">ScanGuard</strong> — a computer-vision loss-prevention platform for retail checkouts (edge YOLO inference, real-time alerts, admin console and a mobile app) — and an <strong style="color:var(--text)">AI Mortgage Automation System</strong> that qualifies Zillow and Realtor.com leads over SMS and routes them inside Follow Up Boss.
+      I enjoy working across the engineering lifecycle — understanding a problem, designing the system, implementing its components, integrating models and external services, and deploying the result.
     </p>
     <p class="about-text">
-      Alongside that, I build automation systems for marketing agencies and founders — n8n pipelines wired into GoHighLevel, Apify-powered lead sourcing, and LLM-scored outreach engines that run in production for real clients, not demos.
-    </p>
-    <p class="about-text">
-      I hold a BSE from PUCIT (3.67 CGPA), and I approach every engagement the same way: clear scope, sound architecture, measurable outcomes.
+      My core interests are software engineering, applied AI, and computer vision.
     </p>
   </div>
   <div class="about-right reveal reveal-delay-2">
+    <div class="info-card">
+      <span class="info-icon">💼</span>
+      <div class="info-content">
+        <div class="info-label">Current Roles</div>
+        <div class="info-value">AI Lead @ Smart Logics · Tech Lead @ UAE-based startup</div>
+      </div>
+    </div>
     <div class="info-card">
       <span class="info-icon">🎓</span>
       <div class="info-content">
@@ -742,24 +707,17 @@
       </div>
     </div>
     <div class="info-card">
-      <span class="info-icon">🏢</span>
+      <span class="info-icon">⚡</span>
       <div class="info-content">
-        <div class="info-label">Current Focus</div>
-        <div class="info-value">AI Lead @ Smart Logics · Tech Lead @ UAE Startup</div>
+        <div class="info-label">Focus</div>
+        <div class="info-value">Software Engineering · Applied AI · Computer Vision</div>
       </div>
     </div>
     <div class="info-card">
       <span class="info-icon">📍</span>
       <div class="info-content">
         <div class="info-label">Location</div>
-        <div class="info-value">Lahore, Pakistan · Remote-Ready</div>
-      </div>
-    </div>
-    <div class="info-card">
-      <span class="info-icon">⚡</span>
-      <div class="info-content">
-        <div class="info-label">Specialization</div>
-        <div class="info-value">Full Stack · AI &amp; Automation · CRM &amp; Marketing Systems</div>
+        <div class="info-value">Lahore, Pakistan · Remote</div>
       </div>
     </div>
     <div class="info-card">
@@ -776,128 +734,404 @@
 <section id="expertise">
   <div class="skills-inner">
     <div class="skills-header reveal">
-      <div class="section-label" style="justify-content:center">Expertise</div>
-      <h2 class="section-title" style="text-align:center">What I'm <em>hired</em> to do.</h2>
+      <div class="section-label" style="justify-content:center">Specializations</div>
+      <h2 class="section-title" style="text-align:center">What I <em>build.</em></h2>
     </div>
     <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
-
       <div class="skill-category reveal">
+        <div class="skill-cat-icon">🧱</div>
+        <div class="skill-cat-title">Software Engineering</div>
+        <p class="about-text">Full-stack web and mobile applications with clean data models, authentication and deployment.</p>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">React Native / Expo</span>
+          <span class="skill-tag">ASP.NET / Blazor</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-1">
         <div class="skill-cat-icon">🧠</div>
-        <div class="skill-cat-title">AI Engineering</div>
-        <p class="about-text">Designing and shipping production AI: LLM agents, RAG pipelines and computer-vision systems that run reliably outside a notebook.</p>
+        <div class="skill-cat-title">AI &amp; LLM Engineering</div>
+        <p class="about-text">LLM applications, RAG pipelines and agents, with provider fallback and server-side orchestration.</p>
         <div class="skill-tags">
           <span class="skill-tag">LangChain / LangGraph</span>
           <span class="skill-tag">RAG</span>
-          <span class="skill-tag">Agentic Workflows</span>
-          <span class="skill-tag">YOLO + ONNX Edge Inference</span>
-          <span class="skill-tag">Evaluation &amp; Fallbacks</span>
+          <span class="skill-tag">AI Agents</span>
+          <span class="skill-tag">Gemini / Groq</span>
+          <span class="skill-tag">Prompt Engineering</span>
         </div>
-        <p class="about-text" style="margin:16px 0 0;font-size:0.75rem;">Proof: ScanGuard, IntelliFone, Dyosai agents</p>
       </div>
-
-      <div class="skill-category reveal reveal-delay-1">
-        <div class="skill-cat-icon">⚙️</div>
-        <div class="skill-cat-title">Automation Systems</div>
-        <p class="about-text">End-to-end workflows that run unattended: lead sourcing, outreach, CRM routing, content pipelines and reporting.</p>
-        <div class="skill-tags">
-          <span class="skill-tag">n8n</span>
-          <span class="skill-tag">GoHighLevel</span>
-          <span class="skill-tag">Apify</span>
-          <span class="skill-tag">Webhooks &amp; Queues</span>
-          <span class="skill-tag">Twilio SMS</span>
-        </div>
-        <p class="about-text" style="margin:16px 0 0;font-size:0.75rem;">Proof: AI Mortgage Automation, 9+ n8n workflows, CRM Email Module</p>
-      </div>
-
       <div class="skill-category reveal reveal-delay-2">
-        <div class="skill-cat-icon">🌐</div>
-        <div class="skill-cat-title">Web Development</div>
-        <p class="about-text">Fast, well-structured full-stack apps from landing pages to multi-tenant dashboards, with auth, roles and clean data models.</p>
+        <div class="skill-cat-icon">👁️</div>
+        <div class="skill-cat-title">Computer Vision &amp; ML</div>
+        <p class="about-text">Object detection, segmentation and model inference connected to real applications.</p>
         <div class="skill-tags">
-          <span class="skill-tag">Next.js / React</span>
-          <span class="skill-tag">TypeScript</span>
-          <span class="skill-tag">FastAPI / Node.js</span>
-          <span class="skill-tag">Supabase / PostgreSQL</span>
-          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">YOLO</span>
+          <span class="skill-tag">ONNX Runtime</span>
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">Face Tracking</span>
         </div>
-        <p class="about-text" style="margin:16px 0 0;font-size:0.75rem;">Proof: Cohort Tracker, Meetings Platform, Repurposer.io</p>
       </div>
-
       <div class="skill-category reveal">
         <div class="skill-cat-icon">🛠️</div>
-        <div class="skill-cat-title">Customized Systems</div>
-        <p class="about-text">Bespoke software built around how your business actually works: admin consoles, mobile apps, internal tools and event-driven backends.</p>
+        <div class="skill-cat-title">Backend &amp; Systems</div>
+        <p class="about-text">REST APIs, asynchronous jobs, event-driven services and the databases behind them.</p>
         <div class="skill-tags">
-          <span class="skill-tag">Admin Consoles</span>
-          <span class="skill-tag">Expo Mobile Apps</span>
-          <span class="skill-tag">Event-Driven (NATS)</span>
-          <span class="skill-tag">Role-Based Access</span>
-          <span class="skill-tag">VPS / AWS Deploy</span>
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">NATS</span>
+          <span class="skill-tag">Redis / Celery</span>
+          <span class="skill-tag">Docker / AWS EC2</span>
         </div>
-        <p class="about-text" style="margin:16px 0 0;font-size:0.75rem;">Proof: ScanGuard platform, Project Tracker Pro, Executive Decision System</p>
       </div>
-
       <div class="skill-category reveal reveal-delay-1">
         <div class="skill-cat-icon">🔌</div>
-        <div class="skill-cat-title">AI Integrations</div>
-        <p class="about-text">Adding AI to the tools you already use: LLMs wired into CRMs, calendars, inboxes and messaging, with sensible guardrails.</p>
+        <div class="skill-cat-title">Automation &amp; Integrations</div>
+        <p class="about-text">Third-party API integrations, webhooks and scheduled pipelines that connect the pieces.</p>
         <div class="skill-tags">
-          <span class="skill-tag">Claude / MCP</span>
-          <span class="skill-tag">Gemini / Groq / DeepSeek</span>
-          <span class="skill-tag">Follow Up Boss / GHL</span>
-          <span class="skill-tag">Google Calendar</span>
-          <span class="skill-tag">Chrome Extensions</span>
+          <span class="skill-tag">Webhooks</span>
+          <span class="skill-tag">n8n</span>
+          <span class="skill-tag">GitHub Actions</span>
+          <span class="skill-tag">MCP</span>
+          <span class="skill-tag">Web Scraping</span>
         </div>
-        <p class="about-text" style="margin:16px 0 0;font-size:0.75rem;">Proof: Mortgage lead qualification, Meeting prep with Gemini, Lead Scraper Pro</p>
       </div>
+    </div>
+  </div>
+</section>
 
+<section id="projects">
+  <div class="projects-inner">
+    <div class="projects-header reveal">
+      <div>
+        <div class="section-label">Featured Projects</div>
+        <h2 class="section-title">Selected<br><em>engineering work.</em></h2>
+      </div>
+      <a href="https://github.com/TahaKhan192004" target="_blank" rel="noopener" class="btn-secondary">View All on GitHub →</a>
+    </div>
+    <div class="filter-tabs reveal" role="group" aria-label="Filter projects">
+      <button class="filter-tab active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-tab" data-filter="swe" aria-pressed="false">Software Engineering</button>
+      <button class="filter-tab" data-filter="ai" aria-pressed="false">AI &amp; LLM Engineering</button>
+      <button class="filter-tab" data-filter="cv" aria-pressed="false">Computer Vision &amp; ML</button>
+      <button class="filter-tab" data-filter="backend" aria-pressed="false">Backend &amp; Systems</button>
+      <button class="filter-tab" data-filter="auto" aria-pressed="false">Automation &amp; Integrations</button>
+    </div>
+    <div class="projects-grid editorial">
+      <div class="project-card s7 flagship reveal" data-cat="cv backend swe" id="proj-scanguard">
+        <div class="card-media diagram-wrap"><svg class="diagram" viewBox="0 0 740 200" role="img" aria-label="ScanGuard architecture: camera feed to edge inference, to NATS events, to FastAPI backend, which writes to PostgreSQL and MinIO and serves the admin console and Expo app">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <g class="nd"><rect x="8" y="22" width="150" height="56" rx="2"/><text x="83" y="55" text-anchor="middle">Camera feed</text></g>
+  <g class="nd hl"><rect x="196" y="22" width="206" height="56" rx="2"/><text x="299" y="46" text-anchor="middle">Edge inference</text><text x="299" y="64" text-anchor="middle" class="sm">YOLO11 · ONNX Runtime</text></g>
+  <g class="nd"><rect x="440" y="22" width="120" height="56" rx="2"/><text x="500" y="55" text-anchor="middle">NATS events</text></g>
+  <g class="nd"><rect x="440" y="122" width="120" height="56" rx="2"/><text x="500" y="155" text-anchor="middle">FastAPI</text></g>
+  <g class="nd"><rect x="196" y="122" width="206" height="56" rx="2"/><text x="299" y="146" text-anchor="middle">PostgreSQL</text><text x="299" y="164" text-anchor="middle" class="sm">MinIO evidence storage</text></g>
+  <g class="nd"><rect x="596" y="122" width="136" height="56" rx="2"/><text x="664" y="146" text-anchor="middle">Admin console</text><text x="664" y="164" text-anchor="middle" class="sm">Expo app</text></g>
+  <path class="ln" d="M158 50H194" marker-end="url(#ar)"/><path class="ln" d="M402 50H438" marker-end="url(#ar)"/>
+  <path class="ln" d="M500 78V120" marker-end="url(#ar)"/><path class="ln" d="M438 150H404" marker-end="url(#ar)"/>
+  <path class="ln" d="M560 150H594" marker-end="url(#ar)"/>
+</svg></div>
+        <div class="card-body">
+          <div class="pidx">01</div>
+          <div class="cat-labels"><span class="cat-label">Computer Vision &amp; ML</span><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">Software Engineering</span></div>
+          <h3 class="project-title">ScanGuard — Real-Time Computer Vision Platform</h3>
+          <p class="project-desc">Computer vision platform for monitoring retail checkout activity: YOLO11 object detection through ONNX Runtime, event processing over NATS, a FastAPI backend with PostgreSQL and MinIO, an admin console and an Expo mobile app.</p>
+          <div class="project-stack"><span class="stack-tag">Computer Vision</span><span class="stack-tag">YOLO11</span><span class="stack-tag">ONNX Runtime</span><span class="stack-tag">FastAPI</span><span class="stack-tag">NATS</span><span class="stack-tag">PostgreSQL</span></div>
+          <div class="repo-note">Private repository</div>
+        </div>
+      </div>
+      <a href="https://github.com/TahaKhan192004/fyp-web" target="_blank" rel="noopener" class="project-card s5 flagship reveal" data-cat="cv ai swe" id="proj-intellifone">
+        <div class="card-media"><img src="assets/intellifone-seg-3.jpg" width="300" height="168" loading="lazy" alt="Damage-segmentation output on a phone screen: detected defect with confidence 0.79"><span class="media-cap">Damage segmentation output (confidence 0.79)</span></div>
+        <div class="card-body">
+          <div class="pidx">02</div>
+          <div class="cat-labels"><span class="cat-label">Computer Vision &amp; ML</span><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Software Engineering</span></div>
+          <h3 class="project-title">IntelliFone — AI-Powered Used Smartphone Marketplace</h3>
+          <p class="project-desc">Marketplace that combines YOLO segmentation for device damage assessment, a Random Forest price-estimation model, and a Gemini-based chatbot and recommendations. Next.js and Supabase frontend, FastAPI services deployed to AWS EC2.</p>
+          <div class="project-stack"><span class="stack-tag">YOLO Segmentation</span><span class="stack-tag">Scikit-learn</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Next.js</span><span class="stack-tag">MongoDB</span><span class="stack-tag">Supabase</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/Executive-Decision-Intelligence-System." target="_blank" rel="noopener" class="project-card s5 reveal" data-cat="swe backend ai" id="proj-eds">
+        
+        <div class="card-body">
+          <div class="pidx">03</div>
+          <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">AI &amp; LLM Engineering</span></div>
+          <h3 class="project-title">Executive Decision Intelligence System</h3>
+          <p class="project-desc">Decision-support workspace over synthetic account data: deterministic scoring and metrics, scenario simulators, generated briefs and CSV export, with an optional LLM layer. Zero-dependency Node.js server.</p>
+          <div class="project-stack"><span class="stack-tag">Node.js</span><span class="stack-tag">JavaScript</span><span class="stack-tag">Data Modeling</span><span class="stack-tag">Analytics</span><span class="stack-tag">LLM (optional)</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/podcast-reels" target="_blank" rel="noopener" class="project-card s7 reveal" data-cat="ai cv swe" id="proj-podcast-reels">
+        
+        <div class="card-body">
+          <div class="pidx">04</div>
+          <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Computer Vision &amp; ML</span><span class="cat-label">Software Engineering</span></div>
+          <h3 class="project-title">Podcast-to-Reels: AI-Assisted Video Repurposing Pipeline</h3>
+          <p class="project-desc">End-to-end pipeline that turns long-form podcasts into captioned, face-tracked vertical clips: local Whisper transcription, LLM-assisted clip selection, automated reframing and Remotion-rendered motion graphics.</p>
+          <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Whisper</span><span class="stack-tag">FFmpeg</span><span class="stack-tag">Face Tracking</span><span class="stack-tag">Remotion</span><span class="stack-tag">Claude Code</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/Repurposer.io" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="ai swe" id="proj-repurposer">
+        
+        <div class="card-body">
+          <div class="pidx">05</div>
+          <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Software Engineering</span></div>
+          <h3 class="project-title">Repurposer.io — LLM-Powered Content Repurposing</h3>
+          <p class="project-desc">Full-stack LLM app that turns one source into platform-specific formats while applying voice and formatting rules. Server-side orchestration with Gemini primary and Groq fallback, plus an API-key-protected public endpoint.</p>
+          <div class="project-stack"><span class="stack-tag">Next.js 15</span><span class="stack-tag">TypeScript</span><span class="stack-tag">Gemini API</span><span class="stack-tag">Groq API</span><span class="stack-tag">Tailwind v4</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/Reddit-Pulse" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="backend swe auto" id="proj-redditpulse">
+        
+        <div class="card-body">
+          <div class="pidx">06</div>
+          <div class="cat-labels"><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">Software Engineering</span><span class="cat-label">Automation &amp; Integrations</span></div>
+          <h3 class="project-title">RedditPulse — Scheduled Social Listening Pipeline</h3>
+          <p class="project-desc">Scheduled collector for Reddit posts by keyword, phrase and subreddit, deduplicated into Supabase and exposed through a Next.js dashboard with filtering and CSV export. Uses public .json endpoints, no Reddit API credentials.</p>
+          <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Next.js 16</span><span class="stack-tag">Supabase / PostgreSQL</span><span class="stack-tag">GitHub Actions</span><span class="stack-tag">TypeScript</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <div class="project-card s4 reveal" data-cat="backend swe auto" id="proj-distributor">
+        
+        <div class="card-body">
+          <div class="pidx">07</div>
+          <div class="cat-labels"><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">Software Engineering</span><span class="cat-label">Automation &amp; Integrations</span></div>
+          <h3 class="project-title">Multi-Platform Reel Distributor</h3>
+          <p class="project-desc">Dashboard and FastAPI service that pulls Instagram reels via Apify, adapts captions per platform, and after manual review publishes to YouTube (Data API), TikTok (Zernio) and LinkedIn (Composio), tracking each post in Supabase.</p>
+          <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">Next.js</span><span class="stack-tag">Supabase</span><span class="stack-tag">YouTube Data API</span><span class="stack-tag">Apify</span><span class="stack-tag">yt-dlp</span></div>
+          <div class="repo-note">Private repository</div>
+        </div>
+      </div>
+      <a href="https://github.com/TahaKhan192004/FixItNow" target="_blank" rel="noopener" class="project-card s12 reveal" data-cat="swe backend" id="proj-fixitnow">
+        
+        <div class="card-body">
+          <div class="pidx">08</div>
+          <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Backend &amp; Systems</span></div>
+          <h3 class="project-title">FixItNow &amp; Prints Studio — .NET Full-Stack Applications</h3>
+          <p class="project-desc">FixItNow is a services platform with real-time updates over SignalR. Prints Studio is a custom-printing web app on Clean Architecture with REST APIs and OData querying.</p>
+          <div class="project-stack"><span class="stack-tag">ASP.NET</span><span class="stack-tag">Blazor</span><span class="stack-tag">SignalR</span><span class="stack-tag">EF Core</span><span class="stack-tag">OData</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<section id="computer-vision">
+  <div class="projects-inner">
+    <div class="reveal">
+      <div class="section-label">Specialization</div>
+      <h2 class="section-title">Computer Vision<br>&amp; <em>Applied AI.</em></h2>
+      <p class="about-text cv-intro">Building intelligent systems that interpret images and video, detect objects and events, and connect model inference with real-world applications.</p>
     </div>
 
-    <div class="reveal" style="margin-top:48px;text-align:center;">
-      <div class="section-label" style="justify-content:center">Also fluent in</div>
-      <div class="skill-tags" style="justify-content:center;max-width:1000px;margin:0 auto;">
-        <span class="skill-tag">Generative AI</span>
-        <span class="skill-tag">Agentic AI</span>
-        <span class="skill-tag">Multi-Agent Systems</span>
-        <span class="skill-tag">LLM Orchestration</span>
-        <span class="skill-tag">Prompt Engineering</span>
-        <span class="skill-tag">Context Engineering</span>
-        <span class="skill-tag">Tool Calling / Function Calling</span>
-        <span class="skill-tag">Model Context Protocol (MCP)</span>
-        <span class="skill-tag">RAG &amp; Vector Search</span>
-        <span class="skill-tag">Embeddings</span>
-        <span class="skill-tag">Semantic Search</span>
-        <span class="skill-tag">Fine-Tuning &amp; Evals</span>
-        <span class="skill-tag">Computer Vision</span>
-        <span class="skill-tag">Object Detection &amp; Tracking</span>
-        <span class="skill-tag">Edge AI</span>
-        <span class="skill-tag">Real-Time Inference</span>
-        <span class="skill-tag">MLOps</span>
-        <span class="skill-tag">NLP</span>
-        <span class="skill-tag">Conversational AI</span>
-        <span class="skill-tag">AI Copilots</span>
-        <span class="skill-tag">Workflow Automation</span>
-        <span class="skill-tag">Hyperautomation</span>
-        <span class="skill-tag">Process Automation</span>
-        <span class="skill-tag">Lead Generation</span>
-        <span class="skill-tag">Sales &amp; GTM Automation</span>
-        <span class="skill-tag">CRM Integration</span>
-        <span class="skill-tag">API Integration</span>
-        <span class="skill-tag">Event-Driven Architecture</span>
-        <span class="skill-tag">Microservices</span>
-        <span class="skill-tag">Serverless</span>
-        <span class="skill-tag">Real-Time Systems</span>
-        <span class="skill-tag">Scalable Architecture</span>
-        <span class="skill-tag">SaaS</span>
-        <span class="skill-tag">Multi-Tenant</span>
-        <span class="skill-tag">Data Pipelines</span>
-        <span class="skill-tag">Web Scraping at Scale</span>
-        <span class="skill-tag">CI/CD</span>
-        <span class="skill-tag">DevOps</span>
-        <span class="skill-tag">Cloud Deployment</span>
-        <span class="skill-tag">Technical Leadership</span>
-        <span class="skill-tag">MVP to Production</span>
+    <article class="cv-case reveal">
+      <header class="cv-head"><span class="pidx">A</span><h3>IntelliFone: damage segmentation and price estimation</h3></header>
+      <div class="cv-split">
+        <div class="cv-figs">
+          <figure class="fig tall"><img src="assets/intellifone-seg-1.jpg" width="600" height="800" loading="lazy" alt="Phone screen with a defect line located by the segmentation model"><figcaption>Segmentation output on a full-resolution seller photo.</figcaption></figure>
+          <figure class="fig"><img src="assets/intellifone-seg-3.jpg" width="300" height="168" loading="lazy" alt="Detected screen defect with a bounding box labelled line 0.79"><figcaption>Detected defect, class "line", confidence 0.79.</figcaption></figure>
+          <figure class="fig"><img src="assets/intellifone-seg-2.jpg" width="194" height="259" loading="lazy" alt="Detected screen defect labelled line 0.44 on a phone"><figcaption>Lower-confidence detection, 0.44.</figcaption></figure>
+        </div>
+        <div class="cv-text">
+          <ol class="pipeline">
+            <li><strong>Image intake.</strong> Seller photos are filtered to valid phone sides before inference.</li>
+            <li><strong>Segmentation.</strong> A YOLO segmentation model (Ultralytics) outputs defect masks, which are processed as polygons with Shapely.</li>
+            <li><strong>Condition scoring.</strong> Masks feed a scoring module and a generated assessment report.</li>
+            <li><strong>Price estimate.</strong> A scikit-learn Random Forest regressor trained on marketplace listings stored in MongoDB.</li>
+            <li><strong>Serving.</strong> FastAPI services deployed to AWS EC2 by GitHub Actions; Next.js and Supabase frontend; Gemini chatbot for recommendations.</li>
+          </ol>
+          <div class="skill-tags"><span class="skill-tag">Image Segmentation</span><span class="skill-tag">YOLO</span><span class="skill-tag">OpenCV</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">FastAPI</span></div>
+          <a href="https://github.com/TahaKhan192004/intellifone-apis-latest" target="_blank" rel="noopener" class="repo-link" style="display:block">GitHub ↗</a>
+        </div>
       </div>
+    </article>
+
+    <article class="cv-case reveal">
+      <header class="cv-head"><span class="pidx">B</span><h3>ScanGuard: real-time checkout monitoring</h3></header>
+      <div class="cv-split">
+        <div class="cv-figs one">
+          <figure class="fig wide diagram-wrap"><svg class="diagram" viewBox="0 0 740 200" role="img" aria-label="ScanGuard architecture: camera feed to edge inference, to NATS events, to FastAPI backend, which writes to PostgreSQL and MinIO and serves the admin console and Expo app">
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+  <g class="nd"><rect x="8" y="22" width="150" height="56" rx="2"/><text x="83" y="55" text-anchor="middle">Camera feed</text></g>
+  <g class="nd hl"><rect x="196" y="22" width="206" height="56" rx="2"/><text x="299" y="46" text-anchor="middle">Edge inference</text><text x="299" y="64" text-anchor="middle" class="sm">YOLO11 · ONNX Runtime</text></g>
+  <g class="nd"><rect x="440" y="22" width="120" height="56" rx="2"/><text x="500" y="55" text-anchor="middle">NATS events</text></g>
+  <g class="nd"><rect x="440" y="122" width="120" height="56" rx="2"/><text x="500" y="155" text-anchor="middle">FastAPI</text></g>
+  <g class="nd"><rect x="196" y="122" width="206" height="56" rx="2"/><text x="299" y="146" text-anchor="middle">PostgreSQL</text><text x="299" y="164" text-anchor="middle" class="sm">MinIO evidence storage</text></g>
+  <g class="nd"><rect x="596" y="122" width="136" height="56" rx="2"/><text x="664" y="146" text-anchor="middle">Admin console</text><text x="664" y="164" text-anchor="middle" class="sm">Expo app</text></g>
+  <path class="ln" d="M158 50H194" marker-end="url(#ar2)"/><path class="ln" d="M402 50H438" marker-end="url(#ar2)"/>
+  <path class="ln" d="M500 78V120" marker-end="url(#ar2)"/><path class="ln" d="M438 150H404" marker-end="url(#ar2)"/>
+  <path class="ln" d="M560 150H594" marker-end="url(#ar2)"/>
+</svg><figcaption>System architecture. Store footage is not published here, as it contains customers.</figcaption></figure>
+        </div>
+        <div class="cv-text">
+          <ol class="pipeline">
+            <li><strong>Video input</strong> from checkout cameras, with detection zones drawn per lane.</li>
+            <li><strong>Edge inference.</strong> YOLO11 trained offline and exported to ONNX, so units run inference through ONNX Runtime without the training stack.</li>
+            <li><strong>Events</strong> are published over NATS to a FastAPI backend.</li>
+            <li><strong>Persistence.</strong> PostgreSQL for events and configuration, MinIO for evidence images.</li>
+            <li><strong>Review.</strong> Admin console for cameras, zones and edge units, plus an Expo app with push alerts.</li>
+          </ol>
+          <div class="skill-tags"><span class="skill-tag">Object Detection</span><span class="skill-tag">YOLO11</span><span class="skill-tag">ONNX Runtime</span><span class="skill-tag">Object Tracking</span><span class="skill-tag">NATS</span></div>
+          <div class="repo-note">Private repository</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="cv-tools reveal">
+      <div class="skill-subgroup-title">Also in this area</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Face tracking and active-speaker detection (Podcast-to-Reels)</span>
+        <span class="skill-tag">Computer vision ML pipelines (Syvyo internship)</span>
+        <span class="skill-tag">OpenCV template matching (currency-note number detection)</span>
+        <span class="skill-tag">Image classification (CIFAR-10)</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="more-projects">
+  <div class="projects-inner">
+    <div class="projects-header reveal">
+      <div>
+        <div class="section-label">More Projects</div>
+        <h2 class="section-title">Additional<br><em>projects.</em></h2>
+      </div>
+    </div>
+    <div class="filter-tabs reveal" role="group" aria-label="Filter projects">
+      <button class="filter-tab active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-tab" data-filter="swe" aria-pressed="false">Software Engineering</button>
+      <button class="filter-tab" data-filter="ai" aria-pressed="false">AI &amp; LLM Engineering</button>
+      <button class="filter-tab" data-filter="cv" aria-pressed="false">Computer Vision &amp; ML</button>
+      <button class="filter-tab" data-filter="backend" aria-pressed="false">Backend &amp; Systems</button>
+      <button class="filter-tab" data-filter="auto" aria-pressed="false">Automation &amp; Integrations</button>
+    </div>
+    <div class="projects-grid editorial compact">
+      <div class="project-card s4 reveal" data-cat="ai backend auto" id="proj-mortgage">
+        
+        <div class="card-body">
+          <div class="pidx">09</div>
+          <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">Automation &amp; Integrations</span></div>
+          <h3 class="project-title">AI Mortgage Automation System</h3>
+          <p class="project-desc">SMS lead qualification for a US mortgage brokerage: a Follow Up Boss webhook triggers a Twilio SMS, a multi-turn DeepSeek conversation qualifies the lead, and results are written back and routed Hot / Warm / Cold.</p>
+          <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">DeepSeek</span><span class="stack-tag">Twilio</span><span class="stack-tag">Supabase</span><span class="stack-tag">QStash</span><span class="stack-tag">Webhooks</span></div>
+          <div class="repo-note">Client project · private repository</div>
+        </div>
+      </div>
+      <a href="https://github.com/TahaKhan192004/email-module" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="backend ai auto" id="proj-email-module">
+        
+        <div class="card-body">
+          <div class="pidx">10</div>
+          <div class="cat-labels"><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Automation &amp; Integrations</span></div>
+          <h3 class="project-title">CRM Email Module</h3>
+          <p class="project-desc">Automated outreach service: Gemini-personalised emails, a 5-step drip sequence, reply classification with drafted responses, and background workers on AWS EC2.</p>
+          <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">Gemini</span><span class="stack-tag">Celery</span><span class="stack-tag">Redis</span><span class="stack-tag">Supabase</span><span class="stack-tag">AWS EC2</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/meetings_module" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="swe backend ai" id="proj-meetings">
+        
+        <div class="card-body">
+          <div class="pidx">11</div>
+          <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">AI &amp; LLM Engineering</span></div>
+          <h3 class="project-title">Meetings &amp; Booking Platform</h3>
+          <p class="project-desc">Booking service with Google Calendar availability, Google Meet link creation, Gemini-generated meeting prep notes, and an admin dashboard. FastAPI backend, Next.js frontend.</p>
+          <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">Next.js</span><span class="stack-tag">Google Calendar API</span><span class="stack-tag">Gemini</span><span class="stack-tag">Supabase</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/google-map-extension" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="swe auto" id="proj-lead-scraper">
+        
+        <div class="card-body">
+          <div class="pidx">12</div>
+          <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Automation &amp; Integrations</span></div>
+          <h3 class="project-title">Lead Scraper Pro — Chrome Extension</h3>
+          <p class="project-desc">Manifest V3 extension that scrapes Google Maps listings, enriches each with emails and social links from the business website, and exports CSV.</p>
+          <div class="project-stack"><span class="stack-tag">JavaScript</span><span class="stack-tag">Chrome MV3</span><span class="stack-tag">Web Scraping</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/RAG-Based-ChatBot" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="ai swe" id="proj-rag-chatbot">
+        
+        <div class="card-body">
+          <div class="pidx">13</div>
+          <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Software Engineering</span></div>
+          <h3 class="project-title">RAG-Based ChatBot</h3>
+          <p class="project-desc">Retrieval-augmented chatbot with a TypeScript frontend and a vector-backed retrieval pipeline for grounded Q&amp;A.</p>
+          <div class="project-stack"><span class="stack-tag">RAG</span><span class="stack-tag">TypeScript</span><span class="stack-tag">Vector DB</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/resume-analyzer-frontend" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="ai swe" id="proj-resume-analyzer">
+        
+        <div class="card-body">
+          <div class="pidx">14</div>
+          <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Software Engineering</span></div>
+          <h3 class="project-title">AI Resume Analyzer</h3>
+          <p class="project-desc">Resume screening app with a Next.js frontend and Python backend that scores candidates against job descriptions using an LLM.</p>
+          <div class="project-stack"><span class="stack-tag">Next.js</span><span class="stack-tag">Python</span><span class="stack-tag">LLM</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/instagram-dashboard" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="swe auto" id="proj-insta-dashboard">
+        
+        <div class="card-body">
+          <div class="pidx">15</div>
+          <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Automation &amp; Integrations</span></div>
+          <h3 class="project-title">Instagram Insights Dashboard</h3>
+          <p class="project-desc">Next.js App Router dashboard visualising Instagram analytics collected through Apify, deployed on Vercel with a daily cron refresh.</p>
+          <div class="project-stack"><span class="stack-tag">Next.js</span><span class="stack-tag">Apify</span><span class="stack-tag">Vercel</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/property-tracker-pro" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="swe" id="proj-project-tracker">
+        
+        <div class="card-body">
+          <div class="pidx">16</div>
+          <div class="cat-labels"><span class="cat-label">Software Engineering</span></div>
+          <h3 class="project-title">Project Tracker Pro</h3>
+          <p class="project-desc">Bilingual (English/Arabic) construction project tracker built for the Gulf real-estate market.</p>
+          <div class="project-stack"><span class="stack-tag">TypeScript</span><span class="stack-tag">i18n</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/Cohort-Tracker" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="swe backend" id="proj-cohort">
+        
+        <div class="card-body">
+          <div class="pidx">17</div>
+          <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Backend &amp; Systems</span></div>
+          <h3 class="project-title">Cohort Tracker</h3>
+          <p class="project-desc">Hub for a 3-week cohort: admins assign tasks and track progress, participants submit work. Supabase Auth, row-level security and private storage.</p>
+          <div class="project-stack"><span class="stack-tag">Next.js 16</span><span class="stack-tag">Supabase</span><span class="stack-tag">Tailwind v4</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/Web-Research-Assistant" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="ai" id="proj-rag-apps">
+        
+        <div class="card-body">
+          <div class="pidx">18</div>
+          <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span></div>
+          <h3 class="project-title">RAG Apps — Web Research &amp; Ask-YT</h3>
+          <p class="project-desc">Chat with a live website or a YouTube video using embeddings, vector search and LangChain.</p>
+          <div class="project-stack"><span class="stack-tag">RAG</span><span class="stack-tag">LangChain</span><span class="stack-tag">Streamlit</span><span class="stack-tag">Vector DB</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
+      <a href="https://github.com/TahaKhan192004/AI-Podcast_Generator" target="_blank" rel="noopener" class="project-card s4 reveal" data-cat="ai backend" id="proj-ai-podcast">
+        
+        <div class="card-body">
+          <div class="pidx">19</div>
+          <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Backend &amp; Systems</span></div>
+          <h3 class="project-title">AI Podcast Generator</h3>
+          <p class="project-desc">Converts a topic into a multi-speaker podcast via LLM script generation and ElevenLabs voice synthesis, served through FastAPI.</p>
+          <div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">ElevenLabs</span><span class="stack-tag">LLM</span></div>
+          <div class="repo-link">GitHub ↗</div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -906,163 +1140,201 @@
 <section id="skills">
   <div class="skills-inner">
     <div class="skills-header reveal">
-      <div class="section-label" style="justify-content:center">Skills</div>
-      <h2 class="section-title" style="text-align:center">Three pillars.<br>One <em>builder.</em></h2>
+      <div class="section-label" style="justify-content:center">Technical Skills</div>
+      <h2 class="section-title" style="text-align:center">Tools I <em>work with.</em></h2>
     </div>
-    <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));">
-
-      <!-- PILLAR 1: FULL STACK DEVELOPMENT -->
+    <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
       <div class="skill-category reveal">
-        <div class="skill-cat-icon">🧱</div>
-        <div class="skill-cat-title">Full Stack Development</div>
-
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">Frontend</div>
-          <div class="skill-tags">
-            <span class="skill-tag">React.js</span>
-            <span class="skill-tag">Next.js</span>
-            <span class="skill-tag">React Native</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">Vite</span>
-            <span class="skill-tag">Tailwind CSS</span>
-            <span class="skill-tag">Expo (React Native)</span>
-            <span class="skill-tag">Chrome Extensions (MV3)</span>
-            <span class="skill-tag">Streamlit</span>
-          </div>
-        </div>
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">Backend & APIs</div>
-          <div class="skill-tags">
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">ASP.NET MVC / Blazor</span>
-            <span class="skill-tag">RESTful APIs</span>
-            <span class="skill-tag">GraphQL</span>
-            <span class="skill-tag">SignalR</span>
-            <span class="skill-tag">EF Core</span>
-            <span class="skill-tag">Celery</span>
-            <span class="skill-tag">NATS (event bus)</span>
-            <span class="skill-tag">Webhooks</span>
-          </div>
-        </div>
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">Databases & Deploy</div>
-          <div class="skill-tags">
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">PgVector</span>
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">SQL Server</span>
-            <span class="skill-tag">Supabase</span>
-            <span class="skill-tag">Vercel</span>
-            <span class="skill-tag">Redis</span>
-            <span class="skill-tag">MinIO</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">AWS EC2</span>
-            <span class="skill-tag">Linux VPS / systemd</span>
-            <span class="skill-tag">Upstash QStash</span>
-            <span class="skill-tag">GitHub Actions</span>
-          </div>
+        <div class="skill-cat-title">Programming Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">SQL</span>
         </div>
       </div>
-
-      <!-- PILLAR 2: AI & AUTOMATIONS -->
-      <div class="skill-category reveal reveal-delay-1">
-        <div class="skill-cat-icon">🤖</div>
-        <div class="skill-cat-title">AI &amp; Automations</div>
-
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">AI / ML / LLM</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Claude (Code, Skills, MCP)</span>
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">LangGraph</span>
-            <span class="skill-tag">RAG</span>
-            <span class="skill-tag">Groq (Llama 3.3 70B)</span>
-            <span class="skill-tag">Gemini</span>
-            <span class="skill-tag">DeepSeek</span>
-            <span class="skill-tag">YOLOv5/v8/v11</span>
-            <span class="skill-tag">ONNX Runtime (edge inference)</span>
-            <span class="skill-tag">Object Tracking (ByteTrack)</span>
-            <span class="skill-tag">Whisper</span>
-            <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">OpenCV</span>
-          </div>
-        </div>
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">Automation Platforms</div>
-          <div class="skill-tags">
-            <span class="skill-tag">n8n</span>
-            <span class="skill-tag">Make.com</span>
-            <span class="skill-tag">Zapier</span>
-            <span class="skill-tag">Apify</span>
-            <span class="skill-tag">Selenium</span>
-            <span class="skill-tag">GitHub Actions Cron</span>
-            <span class="skill-tag">Twilio SMS</span>
-            <span class="skill-tag">QStash Queues</span>
-          </div>
-        </div>
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">AI Content & Media</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Remotion</span>
-            <span class="skill-tag">Claude Design</span>
-            <span class="skill-tag">Higgsfield</span>
-            <span class="skill-tag">Google Flow / Veo</span>
-            <span class="skill-tag">WeasyPrint</span>
-          </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Backend Engineering</div>
+        <div class="skill-tags">
+          <span class="skill-tag">FastAPI</span>
+          <span class="skill-tag">ASP.NET</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">API Integration</span>
+          <span class="skill-tag">SignalR</span>
+          <span class="skill-tag">Background Jobs (Celery)</span>
+          <span class="skill-tag">Event-Driven Architecture</span>
         </div>
       </div>
-
-      <!-- PILLAR 3: CRMS & MARKETING -->
-      <div class="skill-category reveal reveal-delay-2">
-        <div class="skill-cat-icon">📈</div>
-        <div class="skill-cat-title">CRMs &amp; Marketing</div>
-
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">CRM & GTM Systems</div>
-          <div class="skill-tags">
-            <span class="skill-tag">GoHighLevel</span>
-            <span class="skill-tag">GHL MCP Connector</span>
-            <span class="skill-tag">Follow Up Boss</span>
-            <span class="skill-tag">Zernio</span>
-            <span class="skill-tag">Slack</span>
-          </div>
-        </div>
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">Analytics & Tracking</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Google Analytics (GA4)</span>
-            <span class="skill-tag">Meta Pixel + CAPI</span>
-            <span class="skill-tag">ProveSource</span>
-          </div>
-        </div>
-        <div class="skill-subgroup">
-          <div class="skill-subgroup-title">Content & Ops</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Notion</span>
-            <span class="skill-tag">Google Sheets</span>
-            <span class="skill-tag">Google Calendar API</span>
-            <span class="skill-tag">Figma</span>
-            <span class="skill-tag">Namecheap</span>
-            <span class="skill-tag">Wise</span>
-          </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Frontend &amp; Applications</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">React Native</span>
+          <span class="skill-tag">Expo</span>
+          <span class="skill-tag">Blazor</span>
+          <span class="skill-tag">Tailwind CSS</span>
         </div>
       </div>
-
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">AI, ML &amp; Computer Vision</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">Object Detection</span>
+          <span class="skill-tag">Image Segmentation</span>
+          <span class="skill-tag">YOLO</span>
+          <span class="skill-tag">ONNX Runtime</span>
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">Scikit-learn</span>
+          <span class="skill-tag">LLMs</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">AI Agents</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">Embeddings &amp; Vector Search</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Databases &amp; Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">SQL Server</span>
+          <span class="skill-tag">Supabase</span>
+          <span class="skill-tag">Redis</span>
+          <span class="skill-tag">Data Modeling</span>
+          <span class="skill-tag">Data Pipelines</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Cloud, DevOps &amp; Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">AWS EC2</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">GitHub Actions</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">NATS</span>
+          <span class="skill-tag">MinIO</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Automation &amp; Integrations</div>
+        <div class="skill-tags">
+          <span class="skill-tag">n8n</span>
+          <span class="skill-tag">Make.com</span>
+          <span class="skill-tag">Selenium</span>
+          <span class="skill-tag">Webhooks</span>
+          <span class="skill-tag">Third-Party APIs</span>
+          <span class="skill-tag">MCP</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- AUTOMATIONS / N8N WORKFLOWS -->
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-inner">
+    <div class="reveal">
+      <div class="section-label">Experience</div>
+      <h2 class="section-title">Professional<br><em>experience.</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="tl-period">June 2026 — Present</div>
+        <div class="tl-role">AI Lead</div>
+        <div class="tl-company">Smart Logics · Remote</div>
+        <ul class="tl-list">
+          <li>Lead technical implementation of AI-enabled features and integrations.</li>
+          <li>Built a FastAPI booking service integrating Google Calendar, Supabase and Gemini-generated meeting context, with a Next.js frontend and admin dashboard.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">FastAPI</span><span class="tl-tag">Next.js</span><span class="tl-tag">Gemini</span><span class="tl-tag">Supabase</span></div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="tl-period">April 2026 — Present</div>
+        <div class="tl-role">Tech Lead</div>
+        <div class="tl-company">UAE-Based Startup · Remote</div>
+        <ul class="tl-list">
+          <li>Lead technical implementation, architecture decisions and code quality for the product.</li>
+          <li>Build and deploy full-stack features across the backend, web and data layers.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">Full Stack</span><span class="tl-tag">Architecture</span><span class="tl-tag">Next.js</span><span class="tl-tag">Supabase</span></div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="tl-period">Nov 2025 — April 2026</div>
+        <div class="tl-role">AI Engineer</div>
+        <div class="tl-company">Dyosai · Lahore, Pakistan</div>
+        <ul class="tl-list">
+          <li>Designed and implemented LLM agent workflows with LangChain and LangGraph.</li>
+          <li>Built FastAPI services and integrations that exposed these workflows to client products.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">LangChain</span><span class="tl-tag">LangGraph</span><span class="tl-tag">FastAPI</span><span class="tl-tag">LLM Agents</span></div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="tl-period">Jul 2025 — Sep 2025</div>
+        <div class="tl-role">Machine Learning Intern</div>
+        <div class="tl-company">Syvyo · Remote</div>
+        <ul class="tl-list">
+          <li>Developed end-to-end machine learning pipelines for computer vision tasks.</li>
+          <li>Integrated model outputs into production workflows.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">Computer Vision</span><span class="tl-tag">Python</span><span class="tl-tag">ML Pipelines</span></div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="tl-period">Jan 2023 — Dec 2025</div>
+        <div class="tl-role">Freelance Web Scraper</div>
+        <div class="tl-company">Self-Employed · Remote</div>
+        <ul class="tl-list">
+          <li>Built scraping and data-extraction pipelines for dynamic, high-volume sites.</li>
+          <li>Handled anti-bot measures, rate limits and automated delivery of the collected data.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">Selenium</span><span class="tl-tag">BeautifulSoup</span><span class="tl-tag">Scrapy</span></div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="tl-period">2024 — 2025</div>
+        <div class="tl-role">Teaching Assistant</div>
+        <div class="tl-company">PUCIT — Web Engineering &amp; DSA · Lahore</div>
+        <ul class="tl-list">
+          <li>Mentored 150+ students in building and debugging ASP.NET web applications and C++ algorithms.</li>
+        </ul>
+        <div class="tl-tags"><span class="tl-tag">ASP.NET</span><span class="tl-tag">C++</span><span class="tl-tag">DSA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="exp-inner">
+    <div class="reveal">
+      <div class="section-label">Education</div>
+      <h2 class="section-title">Academic<br><em>background.</em></h2>
+    </div>
+    <div class="edu-card reveal" style="margin-top:40px;">
+      <div class="tl-period">2022 — 2026</div>
+      <div class="tl-role">Bachelor of Software Engineering</div>
+      <div class="tl-company">PUCIT, University of the Punjab · Lahore</div>
+      <p class="tl-desc">CGPA 3.67 / 4.0.</p>
+    </div>
+  </div>
+</section>
+
 <section id="automations">
   <div class="exp-inner">
     <div class="reveal">
       <div class="section-label">Automations</div>
-      <h2 class="section-title">Workflows I've<br><em>engineered.</em></h2>
-      <p class="about-text" style="max-width:650px;margin-top:20px;">
-        Beyond writing code, I design production automation systems — n8n pipelines wired into Apify, GoHighLevel, Groq, and Google Sheets that run unattended for real agencies and clients.
-      </p>
+      <h2 class="section-title">Automation &amp;<br><em>integrations.</em></h2>
+      <p class="about-text" style="max-width:650px;margin-top:20px;">Supporting work: n8n pipelines and CRM webhooks that connect Apify, GoHighLevel, Groq and Google Sheets, built for agencies and clients.</p>
     </div>
 
     <div class="projects-grid" style="margin-top:56px;">
@@ -1132,355 +1404,7 @@
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="exp-inner">
-    <div class="reveal">
-      <div class="section-label">Experience</div>
-      <h2 class="section-title">Where I've<br><em>shipped</em> real work.</h2>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="tl-period">June 2026 — Present</div>
-        <div class="tl-role">AI Lead</div>
-        <div class="tl-company">Smart Logics · Remote</div>
-        <div class="tl-desc">Leading AI strategy and delivery: LLM-powered CRM automation, AI-assisted outreach and scheduling systems, and agentic workflows that run in production for Smart Logics and its clients.</div>
-        <div class="tl-tags">
-          <span class="tl-tag">LLM Systems</span>
-          <span class="tl-tag">FastAPI</span>
-          <span class="tl-tag">Gemini</span>
-          <span class="tl-tag">CRM Automation</span>
-          <span class="tl-tag">Team Lead</span>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-1">
-        <div class="tl-period">April 2026 — Present</div>
-        <div class="tl-role">Tech Lead</div>
-        <div class="tl-company">UAE-Based Startup · Remote</div>
-        <div class="tl-desc">Owning architecture and technical delivery end to end: system design, stack decisions, code quality, deployments, and day-to-day engineering direction for a fast-moving product team.</div>
-        <div class="tl-tags">
-          <span class="tl-tag">Architecture</span>
-          <span class="tl-tag">Full Stack</span>
-          <span class="tl-tag">Next.js</span>
-          <span class="tl-tag">Supabase</span>
-          <span class="tl-tag">Technical Leadership</span>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-2">
-        <div class="tl-period">Nov 2025 — April 2026</div>
-        <div class="tl-role">AI Engineer</div>
-        <div class="tl-company">Dyosai · Lahore, Pakistan</div>
-        <div class="tl-desc">Designing and deploying scalable AI solutions, automations, and LLM-integrated workflows. Building production-grade agents and pipelines used in real client products.</div>
-        <div class="tl-tags">
-          <span class="tl-tag">LangChain</span>
-          <span class="tl-tag">FastAPI</span>
-          <span class="tl-tag">LLM Agents</span>
-          <span class="tl-tag">Automation</span>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-1">
-        <div class="tl-period">Jul 2025 — Sep 2025</div>
-        <div class="tl-role">Machine Learning Intern</div>
-        <div class="tl-company">Syvyo · Remote</div>
-        <div class="tl-desc">Developed end-to-end ML pipelines for computer vision tasks. Delivered AI solutions integrated into production workflows.</div>
-        <div class="tl-tags">
-          <span class="tl-tag">Computer Vision</span>
-          <span class="tl-tag">Python</span>
-          <span class="tl-tag">ML Pipelines</span>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-2">
-        <div class="tl-period">Jan 2023 — Dec 2025</div>
-        <div class="tl-role">Freelance Web Scraper</div>
-        <div class="tl-company">Self-Employed · Remote</div>
-        <div class="tl-desc">Built robust scraping pipelines for high-volume data extraction from dynamic sites. Handled anti-bot measures, rate limits, and automated data pipelines for various clients.</div>
-        <div class="tl-tags">
-          <span class="tl-tag">Selenium</span>
-          <span class="tl-tag">BeautifulSoup</span>
-          <span class="tl-tag">Scrapy</span>
-        </div>
-      </div>
-      <div class="timeline-item reveal reveal-delay-3">
-        <div class="tl-period">2024 — 2025</div>
-        <div class="tl-role">Teaching Assistant</div>
-        <div class="tl-company">PUCIT — Web Engineering & DSA · Lahore</div>
-        <div class="tl-desc">Mentored 150+ students in developing and debugging complex ASP.NET web applications and C++ algorithmic logic.</div>
-        <div class="tl-tags">
-          <span class="tl-tag">ASP.NET</span>
-          <span class="tl-tag">C++</span>
-          <span class="tl-tag">DSA</span>
-          <span class="tl-tag">Mentoring</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- PROJECTS -->
-<section id="projects">
-  <div class="projects-inner">
-    <div class="projects-header reveal">
-      <div>
-        <div class="section-label">Projects</div>
-        <h2 class="section-title">Selected<br><em>work.</em></h2>
-      </div>
-      <a href="https://github.com/TahaKhan192004" target="_blank" class="btn-secondary" style="cursor:none">View All on GitHub →</a>
-    </div>
-
-    <div class="filter-tabs reveal">
-      <button class="filter-tab active" data-filter="all">All</button>
-      <button class="filter-tab" data-filter="fullstack">Full Stack Development</button>
-      <button class="filter-tab" data-filter="ai">AI &amp; Automations</button>
-      <button class="filter-tab" data-filter="crm">CRMs &amp; Marketing</button>
-    </div>
-
-    <div class="projects-grid">
-      <div class="project-card featured reveal" data-cat="ai fullstack">
-        <div class="project-num"><span>01 — Production System</span><span class="project-badge">★ Flagship · Private</span></div>
-        <div class="project-title">ScanGuard — AI Checkout Loss-Prevention</div>
-        <div class="project-desc">Computer-vision platform that watches retail checkout lanes and flags suspicious scanning behaviour in real time. YOLO11 models run on-site through ONNX Runtime with object tracking and per-lane scanner zones; events flow over NATS into a FastAPI/Postgres backend with MinIO evidence storage. Includes a multi-store admin console (zones, cameras, tills, edge units, risk rules, analytics) and an Expo mobile app with QR-paired staff phones, push alerts and a case dossier — deployed on a hardened Linux VPS.</div>
-        <div class="project-stack">
-          <span class="stack-tag">YOLO11</span>
-          <span class="stack-tag">ONNX Runtime</span>
-          <span class="stack-tag">FastAPI</span>
-          <span class="stack-tag">NATS</span>
-          <span class="stack-tag">Supabase / Postgres</span>
-          <span class="stack-tag">MinIO</span>
-          <span class="stack-tag">React</span>
-          <span class="stack-tag">Expo / React Native</span>
-          <span class="stack-tag">Docker</span>
-        </div>
-      </div>
-      <div class="project-card regular reveal" data-cat="ai crm">
-        <div class="project-num"><span>02 — Production System</span><span class="project-badge">★ Client Build</span></div>
-        <div class="project-title">AI Mortgage Automation System</div>
-        <div class="project-desc">AI SMS lead qualification for a US mortgage brokerage. A Zillow or Realtor.com lead lands in Follow Up Boss, a webhook fires, and a personalised Twilio SMS goes out within seconds. A multi-turn DeepSeek conversation qualifies the borrower, writes extracted data back to the CRM, and routes the lead Hot / Warm / Cold. Serverless job queue via QStash, state in Supabase.</div>
-        <div class="project-stack">
-          <span class="stack-tag">FastAPI</span>
-          <span class="stack-tag">DeepSeek</span>
-          <span class="stack-tag">Twilio</span>
-          <span class="stack-tag">Follow Up Boss</span>
-          <span class="stack-tag">Supabase</span>
-          <span class="stack-tag">QStash</span>
-        </div>
-      </div>
-      <a href="https://github.com/TahaKhan192004/fyp-web" target="_blank" class="project-card featured reveal" data-cat="fullstack ai">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>03</span></div>
-        <div class="project-title">IntelliFone — AI Phone Marketplace</div>
-        <div class="project-desc">An AI-powered marketplace for used phones featuring YOLOv11-based visual damage detection, a Random Forest price prediction model, and an LLM-driven recommendation engine and chatbot. Built with React Native, Next.js, and FastAPI as a university capstone.</div>
-        <div class="project-stack">
-          <span class="stack-tag">React Native</span>
-          <span class="stack-tag">Next.js</span>
-          <span class="stack-tag">FastAPI</span>
-          <span class="stack-tag">YOLOv11</span>
-          <span class="stack-tag">LLM</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/email-module" target="_blank" class="project-card regular reveal" data-cat="ai crm fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>04</span></div>
-        <div class="project-title">CRM Email Module</div>
-        <div class="project-desc">Automated cold-outreach engine: Gemini-personalised emails, a 5-step drip over ~21 days, automatic reply classification with drafted responses, running 24/7 on AWS EC2 with Celery workers.</div>
-        <div class="project-stack">
-          <span class="stack-tag">FastAPI</span>
-          <span class="stack-tag">Gemini</span>
-          <span class="stack-tag">Celery</span>
-          <span class="stack-tag">Redis</span>
-          <span class="stack-tag">Supabase</span>
-          <span class="stack-tag">AWS EC2</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/meetings_module" target="_blank" class="project-card half reveal" data-cat="fullstack ai">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>05</span></div>
-        <div class="project-title">Meetings &amp; Booking Platform</div>
-        <div class="project-desc">Calendly-style booking system for Smart Logics Solution: Google Calendar availability and auto-generated Google Meet links, Gemini-written meeting prep notes, Make.com reminder webhooks, and a password-protected admin dashboard.</div>
-        <div class="project-stack">
-          <span class="stack-tag">FastAPI</span>
-          <span class="stack-tag">Next.js</span>
-          <span class="stack-tag">Google Calendar API</span>
-          <span class="stack-tag">Gemini</span>
-          <span class="stack-tag">Supabase</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/podcast-reels" target="_blank" class="project-card half reveal" data-cat="ai">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>06</span></div>
-        <div class="project-title">Podcast → Reels Pipeline</div>
-        <div class="project-desc">Drop in a YouTube link and get finished 9:16 reels: local Whisper transcription, Claude Code selecting the viral moments, ffmpeg cutting, face-tracked reframing with active-speaker detection, and Remotion captions, zooms and motion graphics.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Whisper</span>
-          <span class="stack-tag">Claude Code</span>
-          <span class="stack-tag">ffmpeg</span>
-          <span class="stack-tag">Remotion</span>
-          <span class="stack-tag">Python</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/Repurposer.io" target="_blank" class="project-card half reveal" data-cat="ai fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>07</span></div>
-        <div class="project-title">Repurposer.io</div>
-        <div class="project-desc">Paste one piece of content, pick up to three formats, and get platform-native posts back in the creator’s voice. Server-side LLM calls with Gemini primary and Groq fallback; no database, usage tracked in the browser.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Next.js 15</span>
-          <span class="stack-tag">TypeScript</span>
-          <span class="stack-tag">Gemini</span>
-          <span class="stack-tag">Groq</span>
-          <span class="stack-tag">Tailwind v4</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/google-map-extension" target="_blank" class="project-card half reveal" data-cat="crm fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>08</span></div>
-        <div class="project-title">Lead Scraper Pro — Chrome Extension</div>
-        <div class="project-desc">Manifest V3 extension that scrapes Google Maps listings, enriches each business with emails and social links from its website, and exports clean CSVs for outreach.</div>
-        <div class="project-stack">
-          <span class="stack-tag">JavaScript</span>
-          <span class="stack-tag">Chrome MV3</span>
-          <span class="stack-tag">Web Scraping</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/Executive-Decision-Intelligence-System." target="_blank" class="project-card half reveal" data-cat="ai fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>09</span></div>
-        <div class="project-title">Executive Decision Intelligence System</div>
-        <div class="project-desc">Strategic account-decision workspace with an executive overview, Account 360, opportunity analysis and an optional AI connection, built on three years of synthetic monthly data across seven pages with zero production dependencies.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Node.js</span>
-          <span class="stack-tag">JavaScript</span>
-          <span class="stack-tag">LLM</span>
-          <span class="stack-tag">Analytics</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/FixItNow" target="_blank" class="project-card half reveal" data-cat="fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>10</span></div>
-        <div class="project-title">FixItNow &amp; Prints Studio</div>
-        <div class="project-desc">FixItNow is a full-featured services platform with real-time updates via SignalR. Prints Studio is a custom printing web app built on Clean Architecture with RESTful APIs and OData querying.</div>
-        <div class="project-stack">
-          <span class="stack-tag">ASP.NET MVC</span>
-          <span class="stack-tag">Blazor</span>
-          <span class="stack-tag">SignalR</span>
-          <span class="stack-tag">EF Core</span>
-          <span class="stack-tag">OData</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/RAG-Based-ChatBot" target="_blank" class="project-card half reveal" data-cat="ai fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>11</span></div>
-        <div class="project-title">RAG-Based ChatBot</div>
-        <div class="project-desc">Full-stack retrieval-augmented chatbot with a TypeScript frontend and a vector-backed retrieval pipeline for grounded, contextual Q&amp;A.</div>
-        <div class="project-stack">
-          <span class="stack-tag">RAG</span>
-          <span class="stack-tag">TypeScript</span>
-          <span class="stack-tag">Vector DB</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/resume-analyzer-frontend" target="_blank" class="project-card half reveal" data-cat="ai fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>12</span></div>
-        <div class="project-title">AI Resume Analyzer</div>
-        <div class="project-desc">Resume screening platform with a Next.js frontend and Python backend — LLM-based candidate scoring against job descriptions.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Next.js</span>
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">LLM Scoring</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/instagram-dashboard" target="_blank" class="project-card half reveal" data-cat="fullstack crm">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>13</span></div>
-        <div class="project-title">Instagram Insights Dashboard</div>
-        <div class="project-desc">Next.js App Router dashboard visualizing Instagram analytics pulled via Apify actors, deployed on Vercel with a daily cron refresh.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Next.js</span>
-          <span class="stack-tag">Apify</span>
-          <span class="stack-tag">Vercel</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/property-tracker-pro" target="_blank" class="project-card half reveal" data-cat="fullstack crm">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>14</span></div>
-        <div class="project-title">Project Tracker Pro</div>
-        <div class="project-desc">Bilingual (English/Arabic) construction project tracker built for the Gulf real-estate market.</div>
-        <div class="project-stack">
-          <span class="stack-tag">TypeScript</span>
-          <span class="stack-tag">i18n</span>
-          <span class="stack-tag">SaaS</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/Cohort-Tracker" target="_blank" class="project-card half reveal" data-cat="fullstack crm">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>15</span></div>
-        <div class="project-title">Cohort Tracker</div>
-        <div class="project-desc">Hub for a 3-week cohort: admins assign tasks, upload resources and track progress; participants submit work and ask questions. Supabase Auth, RLS and private storage.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Next.js 16</span>
-          <span class="stack-tag">Supabase</span>
-          <span class="stack-tag">Tailwind v4</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/Testimonial-Fetcher" target="_blank" class="project-card half reveal" data-cat="fullstack crm">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>16</span></div>
-        <div class="project-title">Feedback Form + Admin Dashboard</div>
-        <div class="project-desc">Testimonial and feedback collection flow with a password-protected admin dashboard, Supabase Row Level Security and source tracking for campaigns.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Next.js 16</span>
-          <span class="stack-tag">Supabase</span>
-          <span class="stack-tag">Framer Motion</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/Reddit-Pulse" target="_blank" class="project-card half reveal" data-cat="ai crm">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>17</span></div>
-        <div class="project-title">Reddit Pulse</div>
-        <div class="project-desc">Reddit trend &amp; sentiment scraper dashboard — GitHub Actions cron scheduling, Next.js frontend, multi-subreddit tracking.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Next.js</span>
-          <span class="stack-tag">GitHub Actions</span>
-          <span class="stack-tag">Scraping</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/Web-Research-Assistant" target="_blank" class="project-card half reveal" data-cat="ai">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>18</span></div>
-        <div class="project-title">RAG Apps — Web Research &amp; Ask-YT</div>
-        <div class="project-desc">Chat with any live website or YouTube video using RAG, LangChain, vector embeddings and semantic search.</div>
-        <div class="project-stack">
-          <span class="stack-tag">RAG</span>
-          <span class="stack-tag">LangChain</span>
-          <span class="stack-tag">Streamlit</span>
-          <span class="stack-tag">Vector DB</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/AI-Podcast_Generator" target="_blank" class="project-card half reveal" data-cat="ai">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>19</span></div>
-        <div class="project-title">AI Podcast Generator</div>
-        <div class="project-desc">Automated system converting any topic into a natural multi-speaker podcast via LLM script generation and ElevenLabs voice synthesis.</div>
-        <div class="project-stack">
-          <span class="stack-tag">FastAPI</span>
-          <span class="stack-tag">ElevenLabs</span>
-          <span class="stack-tag">LLM</span>
-        </div>
-      </a>
-      <a href="https://github.com/TahaKhan192004/react-components" target="_blank" class="project-card half reveal" data-cat="fullstack">
-        <div class="project-arrow">↗</div>
-        <div class="project-num"><span>20</span></div>
-        <div class="project-title">React Components Library</div>
-        <div class="project-desc">Reusable @ycc/ui component library — React + TypeScript + Vite, published for the YourCargoContact platform.</div>
-        <div class="project-stack">
-          <span class="stack-tag">React</span>
-          <span class="stack-tag">TypeScript</span>
-          <span class="stack-tag">Vite</span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact">
   <div class="contact-inner">
@@ -1489,13 +1413,13 @@
     </div>
     <div class="avail-badge reveal reveal-delay-1">
       <span class="avail-dot"></span>
-      Open to consulting &amp; select engagements
+      Open to Software Engineer, AI Engineer &amp; Computer Vision roles
     </div>
     <div class="contact-wrap">
       <div class="contact-left reveal">
-        <h3>Let's build<br>something <em>remarkable</em><br>together.</h3>
+        <h3>Get in <em>touch.</em></h3>
         <p>
-          Whether you need an AI-powered product, a full-stack web platform, or automation that saves hours daily — I ship fast and I ship well. Let's talk.
+          Interested in software engineering, AI engineering or computer vision work? Send a message or reach out through any of the channels below.
         </p>
         <div class="contact-links">
           <a href="mailto:tahakhan182004@gmail.com" class="contact-link">
@@ -1530,8 +1454,8 @@
           <input type="email" placeholder="john@company.com" />
         </div>
         <div class="form-group">
-          <label>Project Brief</label>
-          <textarea placeholder="Tell me what you're building, your timeline, and budget…"></textarea>
+          <label>Message</label>
+          <textarea placeholder="Role, project or question…"></textarea>
         </div>
         <button class="btn-submit" onclick="handleSubmit(this)">
           <span>Send Message →</span>
@@ -1552,44 +1476,15 @@
 </footer>
 
 <script>
-  // ── CURSOR ──
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-  });
-
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  document.querySelectorAll('a, button, .info-card, .project-card, .skill-category, .filter-tab').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.width = '20px'; cursor.style.height = '20px';
-      ring.style.width = '54px'; ring.style.height = '54px';
-      ring.style.opacity = '0.8';
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.width = '12px'; cursor.style.height = '12px';
-      ring.style.width = '36px'; ring.style.height = '36px';
-      ring.style.opacity = '0.5';
-    });
-  });
-
-  // ── PROJECT FILTER TABS ──
+  // ── PROJECT FILTER TABS (scoped to each section) ──
   document.querySelectorAll('.filter-tab').forEach(tab => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      const scope = tab.closest('section');
+      scope.querySelectorAll('.filter-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
       tab.classList.add('active');
+      tab.setAttribute('aria-pressed', 'true');
       const f = tab.dataset.filter;
-      document.querySelectorAll('#projects .project-card').forEach(card => {
+      scope.querySelectorAll('.project-card').forEach(card => {
         const cats = (card.dataset.cat || '').split(' ');
         card.style.display = (f === 'all' || cats.includes(f)) ? '' : 'none';
       });
@@ -1628,15 +1523,16 @@
     window.location.href = `mailto:tahakhan182004@gmail.com?subject=Project Inquiry from ${name}&body=${msg}`;
   }
 
-  // ── MOBILE BURGER (placeholder) ──
-  document.getElementById('burger').addEventListener('click', () => {
-    const links = document.querySelector('.nav-links');
-    if (links.style.display === 'flex') {
-      links.style.display = 'none';
-    } else {
-      links.style.cssText = 'display:flex; flex-direction:column; position:fixed; top:70px; left:0; right:0; background:rgba(8,10,15,0.97); padding:24px 32px; gap:20px; z-index:99; backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.07)';
-    }
-  });
+  // ── MOBILE NAV ──
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('nav-links');
+  function setNav(open) {
+    navLinks.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', () => setNav(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNav(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
 </script>
 </body>
 </html>
