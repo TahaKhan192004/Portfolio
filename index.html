@@ -544,13 +544,9 @@
   /* ── DESIGN PASS: editorial layout ── */
   #hero { padding-bottom: 96px; }
   .hero-name { margin-bottom: 8px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 0.7fr); gap: 64px; align-items: end; margin-top: 8px; }
+  .hero-grid { margin-top: 8px; max-width: 820px; }
   .hero-role { margin-top: 24px; }
   .hero-stats { margin-top: 48px; gap: 40px; }
-  .hero-figure { border: 1px solid var(--border); background: var(--card); padding: 10px; align-self: start; margin-top: 24px; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
-  .hero-figure img { display: block; width: 100%; height: auto; }
-  .hero-figure figcaption, .fig figcaption { font-size: 0.62rem; letter-spacing: 0.04em; line-height: 1.6; color: var(--muted); padding: 10px 4px 2px; }
-  .hero-figure figcaption span { color: var(--accent); letter-spacing: 0.12em; margin-right: 6px; }
   .nav-burger { background: none; border: 0; }
 
   .projects-grid.editorial { grid-template-columns: repeat(12, 1fr); grid-auto-flow: dense; gap: 20px; }
@@ -559,17 +555,6 @@
   .editorial .project-card { padding: 0; }
   .editorial.compact .project-card { grid-column: span 4; }
   .card-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
-  .card-media { border-bottom: 1px solid var(--border); background: #0a0d13; position: relative; }
-  .card-media img { display: block; width: 100%; height: auto; }
-  .media-cap { position: absolute; left: 12px; bottom: 10px; font-size: 0.58rem; letter-spacing: 0.08em; color: var(--text); background: rgba(8,10,15,0.85); padding: 3px 8px; border: 1px solid var(--border); }
-  .diagram-wrap { padding: 20px 24px; }
-  .diagram { width: 100%; height: auto; display: block; }
-  .diagram .nd rect { fill: var(--surface); stroke: rgba(255,255,255,0.2); stroke-width: 1; }
-  .diagram .nd.hl rect { stroke: var(--accent); }
-  .diagram text { fill: var(--text); font-family: 'DM Mono', monospace; font-size: 13px; }
-  .diagram text.sm { fill: var(--muted); font-size: 11px; }
-  .diagram .ln { stroke: rgba(255,255,255,0.4); stroke-width: 1.2; fill: none; }
-  .diagram .ah { fill: rgba(255,255,255,0.55); }
   .pidx { font-size: 0.62rem; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 14px; }
   .editorial .flagship .project-title { font-size: 1.45rem; }
   .editorial .flagship .project-desc { font-size: 0.84rem; }
@@ -583,37 +568,21 @@
   .cv-head { display: flex; align-items: baseline; gap: 16px; padding: 22px 28px; border-bottom: 1px solid var(--border); }
   .cv-head .pidx { margin: 0; color: var(--accent); }
   .cv-head h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem; }
-  .cv-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; }
-  .cv-figs { padding: 24px 28px; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto auto; gap: 16px; border-right: 1px solid var(--border); align-content: start; }
-  .cv-figs.one { grid-template-columns: 1fr; }
-  .fig { margin: 0; }
-  .fig.tall { grid-row: span 2; }
-  .fig img { width: 100%; display: block; border: 1px solid var(--border); height: auto; }
-  .fig.tall img { height: 100%; max-height: 420px; object-fit: cover; }
-  .fig.wide { grid-column: 1 / -1; }
+  .cv-split { display: block; }
   .cv-text { padding: 24px 28px; }
   .cv-text .pipeline { margin-top: 0; }
   .cv-tools { margin-top: 32px; }
 
   @media (max-width: 1100px) {
     .editorial .s4, .editorial .s5, .editorial .s7, .editorial.compact .project-card { grid-column: span 6; }
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-figure { max-width: 420px; }
-    .cv-split { grid-template-columns: 1fr; }
-    .cv-figs { border-right: 0; border-bottom: 1px solid var(--border); }
   }
   @media (max-width: 700px) {
     .editorial .s4, .editorial .s5, .editorial .s7, .editorial .s12, .editorial.compact .project-card { grid-column: span 12; }
     .card-body { padding: 22px; }
-    .cv-figs { grid-template-columns: 1fr; padding: 18px; }
-    .fig.tall { grid-row: auto; }
     .cv-text { padding: 18px; }
     .cv-head { padding: 18px; flex-wrap: wrap; }
-    .hero-figure img { height: auto; }
-    .diagram-wrap { padding: 14px; overflow-x: auto; }
-    .diagram { min-width: 560px; }
   }
-  @media (prefers-reduced-motion: reduce) { .hero-figure { opacity: 1 !important; } }
+  
 </style>
 </head>
 <body>
@@ -651,7 +620,7 @@
     <div class="hero-main">
       <p class="hero-role">Software Engineer<span class="sep">|</span>AI Engineer<span class="sep">|</span>Computer Vision</p>
       <p class="hero-sub">
-        I build full-stack applications, backend systems, and AI-powered software — from APIs and intelligent agents to computer vision pipelines and deployed machine learning applications.
+        I build full-stack applications, backend systems, and AI-powered software, from APIs and intelligent agents to computer vision pipelines and deployed machine learning applications.
       </p>
       <p class="hero-proof">Python · FastAPI · TypeScript · React · Next.js · LLMs · Computer Vision</p>
       <div class="hero-actions">
@@ -666,10 +635,6 @@
         <div class="stat-item"><span class="stat-num">40<span>+</span></span><span class="stat-label">Projects Built</span></div>
       </div>
     </div>
-    <figure class="hero-figure">
-      <img src="assets/intellifone-seg-3.jpg" width="300" height="168" alt="Phone screen with a detected defect: bounding box and green segmentation line labelled line 0.79">
-      <figcaption><span>Fig. 01</span> Model output from IntelliFone: YOLO segmentation locating a screen defect.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -685,7 +650,7 @@
       My work spans backend and full-stack development, machine learning, computer vision, and LLM-powered applications. I've built software involving REST APIs, database-driven applications, AI agents, RAG workflows, object detection, image analysis, and automated video processing.
     </p>
     <p class="about-text">
-      I enjoy working across the engineering lifecycle — understanding a problem, designing the system, implementing its components, integrating models and external services, and deploying the result.
+      I enjoy working across the engineering lifecycle: understanding a problem, designing the system, implementing its components, integrating models and external services, and deploying the result.
     </p>
     <p class="about-text">
       My core interests are software engineering, applied AI, and computer vision.
@@ -703,7 +668,7 @@
       <span class="info-icon">🎓</span>
       <div class="info-content">
         <div class="info-label">Education</div>
-        <div class="info-value">BSE — PUCIT, 2022–2026</div>
+        <div class="info-value">BSE, PUCIT, 2022–2026</div>
       </div>
     </div>
     <div class="info-card">
@@ -821,33 +786,20 @@
     </div>
     <div class="projects-grid editorial">
       <div class="project-card s7 flagship reveal" data-cat="cv backend swe" id="proj-scanguard">
-        <div class="card-media diagram-wrap"><svg class="diagram" viewBox="0 0 740 200" role="img" aria-label="ScanGuard architecture: camera feed to edge inference, to NATS events, to FastAPI backend, which writes to PostgreSQL and MinIO and serves the admin console and Expo app">
-  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
-  <g class="nd"><rect x="8" y="22" width="150" height="56" rx="2"/><text x="83" y="55" text-anchor="middle">Camera feed</text></g>
-  <g class="nd hl"><rect x="196" y="22" width="206" height="56" rx="2"/><text x="299" y="46" text-anchor="middle">Edge inference</text><text x="299" y="64" text-anchor="middle" class="sm">YOLO11 · ONNX Runtime</text></g>
-  <g class="nd"><rect x="440" y="22" width="120" height="56" rx="2"/><text x="500" y="55" text-anchor="middle">NATS events</text></g>
-  <g class="nd"><rect x="440" y="122" width="120" height="56" rx="2"/><text x="500" y="155" text-anchor="middle">FastAPI</text></g>
-  <g class="nd"><rect x="196" y="122" width="206" height="56" rx="2"/><text x="299" y="146" text-anchor="middle">PostgreSQL</text><text x="299" y="164" text-anchor="middle" class="sm">MinIO evidence storage</text></g>
-  <g class="nd"><rect x="596" y="122" width="136" height="56" rx="2"/><text x="664" y="146" text-anchor="middle">Admin console</text><text x="664" y="164" text-anchor="middle" class="sm">Expo app</text></g>
-  <path class="ln" d="M158 50H194" marker-end="url(#ar)"/><path class="ln" d="M402 50H438" marker-end="url(#ar)"/>
-  <path class="ln" d="M500 78V120" marker-end="url(#ar)"/><path class="ln" d="M438 150H404" marker-end="url(#ar)"/>
-  <path class="ln" d="M560 150H594" marker-end="url(#ar)"/>
-</svg></div>
         <div class="card-body">
           <div class="pidx">01</div>
           <div class="cat-labels"><span class="cat-label">Computer Vision &amp; ML</span><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">Software Engineering</span></div>
-          <h3 class="project-title">ScanGuard — Real-Time Computer Vision Platform</h3>
+          <h3 class="project-title">ScanGuard: Real-Time Computer Vision Platform</h3>
           <p class="project-desc">Computer vision platform for monitoring retail checkout activity: YOLO11 object detection through ONNX Runtime, event processing over NATS, a FastAPI backend with PostgreSQL and MinIO, an admin console and an Expo mobile app.</p>
           <div class="project-stack"><span class="stack-tag">Computer Vision</span><span class="stack-tag">YOLO11</span><span class="stack-tag">ONNX Runtime</span><span class="stack-tag">FastAPI</span><span class="stack-tag">NATS</span><span class="stack-tag">PostgreSQL</span></div>
           <div class="repo-note">Private repository</div>
         </div>
       </div>
       <a href="https://github.com/TahaKhan192004/fyp-web" target="_blank" rel="noopener" class="project-card s5 flagship reveal" data-cat="cv ai swe" id="proj-intellifone">
-        <div class="card-media"><img src="assets/intellifone-seg-3.jpg" width="300" height="168" loading="lazy" alt="Damage-segmentation output on a phone screen: detected defect with confidence 0.79"><span class="media-cap">Damage segmentation output (confidence 0.79)</span></div>
         <div class="card-body">
           <div class="pidx">02</div>
           <div class="cat-labels"><span class="cat-label">Computer Vision &amp; ML</span><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Software Engineering</span></div>
-          <h3 class="project-title">IntelliFone — AI-Powered Used Smartphone Marketplace</h3>
+          <h3 class="project-title">IntelliFone: AI-Powered Used Smartphone Marketplace</h3>
           <p class="project-desc">Marketplace that combines YOLO segmentation for device damage assessment, a Random Forest price-estimation model, and a Gemini-based chatbot and recommendations. Next.js and Supabase frontend, FastAPI services deployed to AWS EC2.</p>
           <div class="project-stack"><span class="stack-tag">YOLO Segmentation</span><span class="stack-tag">Scikit-learn</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Next.js</span><span class="stack-tag">MongoDB</span><span class="stack-tag">Supabase</span></div>
           <div class="repo-link">GitHub ↗</div>
@@ -880,7 +832,7 @@
         <div class="card-body">
           <div class="pidx">05</div>
           <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span><span class="cat-label">Software Engineering</span></div>
-          <h3 class="project-title">Repurposer.io — LLM-Powered Content Repurposing</h3>
+          <h3 class="project-title">Repurposer.io: LLM-Powered Content Repurposing</h3>
           <p class="project-desc">Full-stack LLM app that turns one source into platform-specific formats while applying voice and formatting rules. Server-side orchestration with Gemini primary and Groq fallback, plus an API-key-protected public endpoint.</p>
           <div class="project-stack"><span class="stack-tag">Next.js 15</span><span class="stack-tag">TypeScript</span><span class="stack-tag">Gemini API</span><span class="stack-tag">Groq API</span><span class="stack-tag">Tailwind v4</span></div>
           <div class="repo-link">GitHub ↗</div>
@@ -891,7 +843,7 @@
         <div class="card-body">
           <div class="pidx">06</div>
           <div class="cat-labels"><span class="cat-label">Backend &amp; Systems</span><span class="cat-label">Software Engineering</span><span class="cat-label">Automation &amp; Integrations</span></div>
-          <h3 class="project-title">RedditPulse — Scheduled Social Listening Pipeline</h3>
+          <h3 class="project-title">RedditPulse: Scheduled Social Listening Pipeline</h3>
           <p class="project-desc">Scheduled collector for Reddit posts by keyword, phrase and subreddit, deduplicated into Supabase and exposed through a Next.js dashboard with filtering and CSV export. Uses public .json endpoints, no Reddit API credentials.</p>
           <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Next.js 16</span><span class="stack-tag">Supabase / PostgreSQL</span><span class="stack-tag">GitHub Actions</span><span class="stack-tag">TypeScript</span></div>
           <div class="repo-link">GitHub ↗</div>
@@ -913,7 +865,7 @@
         <div class="card-body">
           <div class="pidx">08</div>
           <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Backend &amp; Systems</span></div>
-          <h3 class="project-title">FixItNow &amp; Prints Studio — .NET Full-Stack Applications</h3>
+          <h3 class="project-title">FixItNow &amp; Prints Studio: .NET Full-Stack Applications</h3>
           <p class="project-desc">FixItNow is a services platform with real-time updates over SignalR. Prints Studio is a custom-printing web app on Clean Architecture with REST APIs and OData querying.</p>
           <div class="project-stack"><span class="stack-tag">ASP.NET</span><span class="stack-tag">Blazor</span><span class="stack-tag">SignalR</span><span class="stack-tag">EF Core</span><span class="stack-tag">OData</span></div>
           <div class="repo-link">GitHub ↗</div>
@@ -933,11 +885,6 @@
     <article class="cv-case reveal">
       <header class="cv-head"><span class="pidx">A</span><h3>IntelliFone: damage segmentation and price estimation</h3></header>
       <div class="cv-split">
-        <div class="cv-figs">
-          <figure class="fig tall"><img src="assets/intellifone-seg-1.jpg" width="600" height="800" loading="lazy" alt="Phone screen with a defect line located by the segmentation model"><figcaption>Segmentation output on a full-resolution seller photo.</figcaption></figure>
-          <figure class="fig"><img src="assets/intellifone-seg-3.jpg" width="300" height="168" loading="lazy" alt="Detected screen defect with a bounding box labelled line 0.79"><figcaption>Detected defect, class "line", confidence 0.79.</figcaption></figure>
-          <figure class="fig"><img src="assets/intellifone-seg-2.jpg" width="194" height="259" loading="lazy" alt="Detected screen defect labelled line 0.44 on a phone"><figcaption>Lower-confidence detection, 0.44.</figcaption></figure>
-        </div>
         <div class="cv-text">
           <ol class="pipeline">
             <li><strong>Image intake.</strong> Seller photos are filtered to valid phone sides before inference.</li>
@@ -955,20 +902,6 @@
     <article class="cv-case reveal">
       <header class="cv-head"><span class="pidx">B</span><h3>ScanGuard: real-time checkout monitoring</h3></header>
       <div class="cv-split">
-        <div class="cv-figs one">
-          <figure class="fig wide diagram-wrap"><svg class="diagram" viewBox="0 0 740 200" role="img" aria-label="ScanGuard architecture: camera feed to edge inference, to NATS events, to FastAPI backend, which writes to PostgreSQL and MinIO and serves the admin console and Expo app">
-  <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
-  <g class="nd"><rect x="8" y="22" width="150" height="56" rx="2"/><text x="83" y="55" text-anchor="middle">Camera feed</text></g>
-  <g class="nd hl"><rect x="196" y="22" width="206" height="56" rx="2"/><text x="299" y="46" text-anchor="middle">Edge inference</text><text x="299" y="64" text-anchor="middle" class="sm">YOLO11 · ONNX Runtime</text></g>
-  <g class="nd"><rect x="440" y="22" width="120" height="56" rx="2"/><text x="500" y="55" text-anchor="middle">NATS events</text></g>
-  <g class="nd"><rect x="440" y="122" width="120" height="56" rx="2"/><text x="500" y="155" text-anchor="middle">FastAPI</text></g>
-  <g class="nd"><rect x="196" y="122" width="206" height="56" rx="2"/><text x="299" y="146" text-anchor="middle">PostgreSQL</text><text x="299" y="164" text-anchor="middle" class="sm">MinIO evidence storage</text></g>
-  <g class="nd"><rect x="596" y="122" width="136" height="56" rx="2"/><text x="664" y="146" text-anchor="middle">Admin console</text><text x="664" y="164" text-anchor="middle" class="sm">Expo app</text></g>
-  <path class="ln" d="M158 50H194" marker-end="url(#ar2)"/><path class="ln" d="M402 50H438" marker-end="url(#ar2)"/>
-  <path class="ln" d="M500 78V120" marker-end="url(#ar2)"/><path class="ln" d="M438 150H404" marker-end="url(#ar2)"/>
-  <path class="ln" d="M560 150H594" marker-end="url(#ar2)"/>
-</svg><figcaption>System architecture. Store footage is not published here, as it contains customers.</figcaption></figure>
-        </div>
         <div class="cv-text">
           <ol class="pipeline">
             <li><strong>Video input</strong> from checkout cameras, with detection zones drawn per lane.</li>
@@ -1049,7 +982,7 @@
         <div class="card-body">
           <div class="pidx">12</div>
           <div class="cat-labels"><span class="cat-label">Software Engineering</span><span class="cat-label">Automation &amp; Integrations</span></div>
-          <h3 class="project-title">Lead Scraper Pro — Chrome Extension</h3>
+          <h3 class="project-title">Lead Scraper Pro: Chrome Extension</h3>
           <p class="project-desc">Manifest V3 extension that scrapes Google Maps listings, enriches each with emails and social links from the business website, and exports CSV.</p>
           <div class="project-stack"><span class="stack-tag">JavaScript</span><span class="stack-tag">Chrome MV3</span><span class="stack-tag">Web Scraping</span></div>
           <div class="repo-link">GitHub ↗</div>
@@ -1115,7 +1048,7 @@
         <div class="card-body">
           <div class="pidx">18</div>
           <div class="cat-labels"><span class="cat-label">AI &amp; LLM Engineering</span></div>
-          <h3 class="project-title">RAG Apps — Web Research &amp; Ask-YT</h3>
+          <h3 class="project-title">RAG Apps: Web Research &amp; Ask-YT</h3>
           <p class="project-desc">Chat with a live website or a YouTube video using embeddings, vector search and LangChain.</p>
           <div class="project-stack"><span class="stack-tag">RAG</span><span class="stack-tag">LangChain</span><span class="stack-tag">Streamlit</span><span class="stack-tag">Vector DB</span></div>
           <div class="repo-link">GitHub ↗</div>
@@ -1251,7 +1184,7 @@
     </div>
     <div class="timeline">
       <div class="timeline-item reveal">
-        <div class="tl-period">June 2026 — Present</div>
+        <div class="tl-period">June 2026: Present</div>
         <div class="tl-role">AI Lead</div>
         <div class="tl-company">Smart Logics · Remote</div>
         <ul class="tl-list">
@@ -1261,7 +1194,7 @@
         <div class="tl-tags"><span class="tl-tag">FastAPI</span><span class="tl-tag">Next.js</span><span class="tl-tag">Gemini</span><span class="tl-tag">Supabase</span></div>
       </div>
       <div class="timeline-item reveal reveal-delay-1">
-        <div class="tl-period">April 2026 — Present</div>
+        <div class="tl-period">April 2026: Present</div>
         <div class="tl-role">Tech Lead</div>
         <div class="tl-company">UAE-Based Startup · Remote</div>
         <ul class="tl-list">
@@ -1271,7 +1204,7 @@
         <div class="tl-tags"><span class="tl-tag">Full Stack</span><span class="tl-tag">Architecture</span><span class="tl-tag">Next.js</span><span class="tl-tag">Supabase</span></div>
       </div>
       <div class="timeline-item reveal reveal-delay-1">
-        <div class="tl-period">Nov 2025 — April 2026</div>
+        <div class="tl-period">Nov 2025: April 2026</div>
         <div class="tl-role">AI Engineer</div>
         <div class="tl-company">Dyosai · Lahore, Pakistan</div>
         <ul class="tl-list">
@@ -1281,7 +1214,7 @@
         <div class="tl-tags"><span class="tl-tag">LangChain</span><span class="tl-tag">LangGraph</span><span class="tl-tag">FastAPI</span><span class="tl-tag">LLM Agents</span></div>
       </div>
       <div class="timeline-item reveal reveal-delay-2">
-        <div class="tl-period">Jul 2025 — Sep 2025</div>
+        <div class="tl-period">Jul 2025: Sep 2025</div>
         <div class="tl-role">Machine Learning Intern</div>
         <div class="tl-company">Syvyo · Remote</div>
         <ul class="tl-list">
@@ -1291,7 +1224,7 @@
         <div class="tl-tags"><span class="tl-tag">Computer Vision</span><span class="tl-tag">Python</span><span class="tl-tag">ML Pipelines</span></div>
       </div>
       <div class="timeline-item reveal reveal-delay-2">
-        <div class="tl-period">Jan 2023 — Dec 2025</div>
+        <div class="tl-period">Jan 2023: Dec 2025</div>
         <div class="tl-role">Freelance Web Scraper</div>
         <div class="tl-company">Self-Employed · Remote</div>
         <ul class="tl-list">
@@ -1301,9 +1234,9 @@
         <div class="tl-tags"><span class="tl-tag">Selenium</span><span class="tl-tag">BeautifulSoup</span><span class="tl-tag">Scrapy</span></div>
       </div>
       <div class="timeline-item reveal reveal-delay-3">
-        <div class="tl-period">2024 — 2025</div>
+        <div class="tl-period">2024 - 2025</div>
         <div class="tl-role">Teaching Assistant</div>
-        <div class="tl-company">PUCIT — Web Engineering &amp; DSA · Lahore</div>
+        <div class="tl-company">PUCIT, Web Engineering &amp; DSA · Lahore</div>
         <ul class="tl-list">
           <li>Mentored 150+ students in building and debugging ASP.NET web applications and C++ algorithms.</li>
         </ul>
@@ -1321,7 +1254,7 @@
       <h2 class="section-title">Academic<br><em>background.</em></h2>
     </div>
     <div class="edu-card reveal" style="margin-top:40px;">
-      <div class="tl-period">2022 — 2026</div>
+      <div class="tl-period">2022 - 2026</div>
       <div class="tl-role">Bachelor of Software Engineering</div>
       <div class="tl-company">PUCIT, University of the Punjab · Lahore</div>
       <p class="tl-desc">CGPA 3.67 / 4.0.</p>
@@ -1348,13 +1281,13 @@
       <div class="project-card half reveal reveal-delay-1">
         <div class="project-num"><span>Lead Gen</span><span class="workflow-badge">n8n</span></div>
         <div class="project-title">LinkedIn Lead Engine</div>
-        <div class="project-desc">In-house agency pipeline using two Apify actors (profile search + post scraping), ICP scoring, and drafted outreach — running under AI Savvy Founders.</div>
+        <div class="project-desc">In-house agency pipeline using two Apify actors (profile search + post scraping), ICP scoring, and drafted outreach, running under AI Savvy Founders.</div>
         <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">LLM Scoring</span><span class="stack-tag">Google Sheets</span></div>
       </div>
 
       <div class="project-card half reveal reveal-delay-2">
         <div class="project-num"><span>Client Build</span><span class="workflow-badge">n8n</span></div>
-        <div class="project-title">LinkedIn Lead Pipeline — Nova Global</div>
+        <div class="project-title">LinkedIn Lead Pipeline: Nova Global</div>
         <div class="project-desc">Client build for a chapter-based membership community across nine U.S. cities. n8n + Apify + LLM scoring delivering qualified leads weekly.</div>
         <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">LLM Scoring</span><span class="stack-tag">Google Sheets</span></div>
       </div>
@@ -1362,7 +1295,7 @@
       <div class="project-card half reveal">
         <div class="project-num"><span>Content Intel</span><span class="workflow-badge">n8n</span></div>
         <div class="project-title">Competitor Content Intelligence</div>
-        <div class="project-desc">Tracks 20 competitor Instagram accounts via Apify using Loop Over Items batching. Delivers a Monday morning brief — hours of manual research cut to ~30 minutes.</div>
+        <div class="project-desc">Tracks 20 competitor Instagram accounts via Apify using Loop Over Items batching. Delivers a Monday morning brief, with hours of manual research cut to ~30 minutes.</div>
         <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">Loop Over Items</span></div>
       </div>
 
@@ -1376,14 +1309,14 @@
       <div class="project-card half reveal reveal-delay-2">
         <div class="project-num"><span>Content Intel</span><span class="workflow-badge">n8n</span></div>
         <div class="project-title">Daily Reel Intelligence Tracker</div>
-        <div class="project-desc">Daily workflow tracking 20 named AI/Claude-focused source accounts — pulls each account's latest reel transcript and engagement metrics via Apify into a "Favorite Creators" sheet.</div>
+        <div class="project-desc">Daily workflow tracking 20 named AI/Claude-focused source accounts, pulls each account's latest reel transcript and engagement metrics via Apify into a "Favorite Creators" sheet.</div>
         <div class="project-stack"><span class="stack-tag">Apify</span><span class="stack-tag">Google Sheets</span></div>
       </div>
 
       <div class="project-card half reveal">
         <div class="project-num"><span>Infra</span><span class="workflow-badge">n8n</span></div>
         <div class="project-title">GHL + n8n + Slack Automation Stack</div>
-        <div class="project-desc">Contact-tag webhook workflow connecting GoHighLevel events to n8n and Slack — HTTP Request nodes fill the gaps where GHL's native automations and MCP don't reach.</div>
+        <div class="project-desc">Contact-tag webhook workflow connecting GoHighLevel events to n8n and Slack. HTTP Request nodes fill the gaps where GHL's native automations and MCP don't reach.</div>
         <div class="project-stack"><span class="stack-tag">GoHighLevel</span><span class="stack-tag">Slack</span><span class="stack-tag">Webhooks</span></div>
       </div>
 
